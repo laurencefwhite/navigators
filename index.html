@@ -121,7 +121,16 @@ button{font:inherit;color:inherit}
 #card h3.sub{font-family:var(--serif);font-weight:400;font-size:17px;margin:16px 0 2px;padding-top:12px;border-top:1px solid rgba(255,255,255,.08)}
 
 #clock{left:16px;right:16px;bottom:16px;height:var(--clock-h);display:flex;align-items:stretch;gap:14px;padding:12px 16px}
-#list h3.fold{cursor:pointer;user-select:none}
+#list h3.fold,#list h3.grp{cursor:pointer;user-select:none}
+#list h3.grp{display:flex;align-items:center;gap:6px;border-radius:6px;padding:3px 0}
+#list h3.grp:hover,#list h3.grp:focus-visible{color:var(--ink);outline:none}
+#list h3.grp:focus-visible{background:rgba(255,255,255,.06)}
+#list h3.grp .chev{display:inline-block;width:0;height:0;border-left:4px solid currentColor;border-top:3.5px solid transparent;border-bottom:3.5px solid transparent;transition:transform .15s}
+#list h3.grp[aria-expanded=true] .chev{transform:rotate(90deg)}
+#list h3.grp .n{color:var(--ink-faint);opacity:.7;letter-spacing:0}
+#list .head .chip{white-space:nowrap;padding:4px 7px}
+#list .head div{display:flex;gap:4px}
+#list .head .chip:disabled{opacity:.4;cursor:default;pointer-events:none}
 #list h3.fold:hover{color:var(--ink)}
 #list h3.fold span{color:var(--ink-faint);opacity:.7;margin-left:4px}
 #date small{overflow:hidden;text-overflow:ellipsis;max-width:100%}
@@ -196,7 +205,7 @@ body.carded #views{right:392px}
 <div id="brand"><h1>Navigators</h1><a class="shelf" href="https://laurencefwhite.github.io/globe-shelf/" title="All the globes">&lsaquo; The Globe Shelf</a><p>Great journeys by sea, over land and across the ice</p></div>
 <button id="menu" class="chip">Journeys</button>
 <div id="list" class="panel">
-  <div class="head"><span>Journeys</span><button id="all" class="chip">Show all</button></div>
+  <div class="head"><span>Journeys</span><div><button id="grpall" class="chip" title="Collapse or expand every region">Collapse all</button><button id="all" class="chip">Show all</button></div></div>
   <div class="tools">
     <input id="q" type="search" placeholder="Search journeys, people, places" aria-label="Search journeys" autocomplete="off">
     <div class="tabs"><button class="chip on" data-order="region">By region</button><button class="chip" data-order="date">By date</button></div>
@@ -421,6 +430,7 @@ var hover = null, pins = [], heads = [];
 
 function setActive(list, keepTime) {
   if (!keepTime) mapsOn = {};
+  var prevActive = active;
   active = list;
   if (list.indexOf(focus) < 0) focus = list[0] || null;
   if (list.length < 2) align = false;
@@ -437,7 +447,10 @@ function setActive(list, keepTime) {
   }
   story = null;
   stopPlay();
+  var fresh = list.filter(function (j) { return prevActive.indexOf(j) < 0; });
+  fresh.forEach(function (j) { if (!grpOpen(j.group)) grpSet(j.group, true); });
   renderList(); renderCard(); updateHash();
+  if (fresh.length) { var rw = document.querySelector('#jlist .jrow[data-id="' + fresh[0].id + '"]'); if (rw && rw.scrollIntoView) rw.scrollIntoView({ block: 'nearest' }); }
   sizeScrub(); resize();
 }
 function selectJourney(id, t) {
@@ -1178,6 +1191,11 @@ document.addEventListener('keydown', function (e) {
 
 /* ------------------------------------------------------------ list */
 var listOrder = 'region', query = '', showSets = false;
+function lsGet(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
+function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+var grpState = lsGet('nv-groups') || {};
+function grpOpen(id) { return grpState[id] !== false; }
+function grpSet(id, on) { grpState[id] = !!on; lsSet('nv-groups', grpState); }
 function hay(j) {
   if (!j.hay) j.hay = [j.title, j.leader, j.party, j.summary, j.calls.map(function (c) { return c.title; }).join(' '),
     j.pts.map(function (p) { return p[5]; }).join(' ')].join(' ').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
@@ -1212,9 +1230,16 @@ function renderList() {
   } else GROUPS.forEach(function (g) {
     var gj = js.filter(function (j) { return j.group === g.id; });
     if (!gj.length) return;
-    h.push('<h3>' + esc(g.name) + '</h3>');
-    gj.forEach(function (j) { h.push(jrow(j)); });
+    var open = !!q || grpOpen(g.id);
+    h.push('<h3 class="grp" role="button" tabindex="0" aria-expanded="' + open + '" data-grp="' + g.id + '"><span class="chev"></span>' + esc(g.name) + ' <span class="n">(' + gj.length + ')</span></h3>');
+    gj.forEach(function (j) { if (open || active.indexOf(j) >= 0) h.push(jrow(j)); });
   });
+  var ga = document.getElementById('grpall');
+  var anyOpen = GROUPS.some(function (g) { return grpOpen(g.id); });
+  ga.textContent = anyOpen ? 'Collapse all' : 'Expand all';
+  ga.disabled = !!q || listOrder !== 'region';
+  ga.style.display = listOrder !== 'region' ? 'none' : '';
+  ga.title = q ? 'Regions are all open while a search is active' : anyOpen ? 'Collapse every region' : 'Expand every region';
   document.getElementById('jlist').innerHTML = h.join('');
 }
 document.getElementById('q').addEventListener('input', function (e) { query = e.target.value; renderList(); });
@@ -1224,7 +1249,21 @@ document.querySelector('#list .tabs').addEventListener('click', function (e) {
   this.querySelectorAll('.chip').forEach(function (c) { c.classList.toggle('on', c === b); });
   renderList();
 });
+function toggleGroup(h) {
+  if (query.trim()) return;
+  var id = h.dataset.grp; grpSet(id, !grpOpen(id)); renderList();
+  var n = document.querySelector('#jlist [data-grp="' + id + '"]'); if (n) n.focus();
+}
+document.getElementById('grpall').addEventListener('click', function () {
+  var to = !GROUPS.some(function (g) { return grpOpen(g.id); });
+  GROUPS.forEach(function (g) { grpState[g.id] = to; }); lsSet('nv-groups', grpState); renderList();
+});
+document.getElementById('jlist').addEventListener('keydown', function (e) {
+  var h = e.target.closest && e.target.closest('h3.grp');
+  if (h && e.target === h && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); toggleGroup(h); }
+});
 document.getElementById('jlist').addEventListener('click', function (e) {
+  var gh = e.target.closest('h3.grp'); if (gh) { toggleGroup(gh); return; }
   if (e.target.closest('[data-fold]')) { showSets = !showSets; renderList(); return; }
   var b = e.target.closest('.jrow'); if (!b) return;
   var add = e.target.closest('[data-add]');
