@@ -40,6 +40,14 @@ canvas.layer{position:absolute;inset:0;width:100%;height:100%;display:block;touc
 #globe.dragging{cursor:grabbing}
 #globe.over{cursor:pointer}
 button{font:inherit;color:inherit}
+/* scrollbars: a slim rounded thumb on a clear track, so the panels keep their shape */
+.panel ::-webkit-scrollbar,.panel::-webkit-scrollbar{width:10px;height:10px}
+.panel ::-webkit-scrollbar-track,.panel::-webkit-scrollbar-track{background:transparent}
+.panel ::-webkit-scrollbar-thumb,.panel::-webkit-scrollbar-thumb{background:rgba(255,255,255,.16);border-radius:10px;border:3px solid transparent;background-clip:padding-box}
+.panel ::-webkit-scrollbar-thumb:hover,.panel::-webkit-scrollbar-thumb:hover{background-color:rgba(142,208,255,.45)}
+.panel ::-webkit-scrollbar-button,.panel::-webkit-scrollbar-button{display:none;height:0;width:0}
+.panel ::-webkit-scrollbar-corner,.panel::-webkit-scrollbar-corner{background:transparent}
+@supports (-moz-appearance:none){.panel,.panel *{scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.2) transparent}}
 .panel{position:absolute;z-index:2;background:var(--panel);border:1px solid var(--panel-brd);border-radius:14px;box-shadow:var(--shadow);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 
 #brand{position:absolute;left:20px;top:16px;z-index:2;pointer-events:none}
@@ -53,7 +61,7 @@ button{font:inherit;color:inherit}
 #list{left:16px;top:74px;width:272px;bottom:calc(var(--clock-h) + 26px);display:flex;flex-direction:column;overflow:hidden}
 #list .head{display:flex;align-items:center;justify-content:space-between;padding:12px 14px 8px}
 #list .head span{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-faint)}
-#list .scroll{overflow:auto;padding:0 6px 10px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.15) transparent}
+#list .scroll{overflow:auto;padding:0 6px 10px}
 #list .tools{padding:0 12px 6px;display:flex;flex-direction:column;gap:7px}
 #q{width:100%;box-sizing:border-box;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:8px;padding:6px 9px;color:var(--ink);font:inherit;font-size:12.5px;outline:none}
 #q:focus{border-color:rgba(142,208,255,.5)}
@@ -78,7 +86,7 @@ button{font:inherit;color:inherit}
 .chip:hover{background:rgba(255,255,255,.12);color:var(--ink)}
 .chip.on{color:var(--ink);border-color:rgba(142,208,255,.5);background:rgba(142,208,255,.12)}
 
-#card{right:16px;top:16px;width:360px;max-height:calc(100% - var(--clock-h) - 42px);overflow:auto;padding:16px 18px 14px;display:none;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.15) transparent}
+#card{right:16px;top:16px;width:360px;max-height:calc(100% - var(--clock-h) - 42px);overflow:auto;padding:16px 18px 14px;display:none}
 #card.show{display:block}
 #card .close{position:absolute;top:10px;right:10px;width:24px;height:24px;border-radius:7px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:var(--ink-faint);cursor:pointer;font-size:14px;line-height:1}
 #card .close:hover{color:var(--ink);background:rgba(255,255,255,.12)}
@@ -178,6 +186,31 @@ body.carded #views{right:392px}
 #loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--ink-faint);font-size:12px;letter-spacing:.08em;text-transform:uppercase;pointer-events:none;z-index:1}
 #credit{position:absolute;right:18px;top:auto;bottom:4px;z-index:1;font-size:10px;color:#4a566c;pointer-events:none}
 
+body.noclock{--clock-h:12px}
+body.noclock #clock{display:none}
+.chip.tab{position:absolute;z-index:3;display:none;align-items:center;min-height:34px;padding:0 14px;border-radius:999px;background:var(--panel);border:1px solid var(--panel-brd);color:var(--ink-dim);font-size:12px;letter-spacing:.04em;box-shadow:var(--shadow);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.chip.tab:hover{color:var(--ink);border-color:rgba(255,255,255,.3)}
+#listtab{left:16px;top:74px}
+#clocktab{left:16px;bottom:8px}
+body.noclock #clocktab{display:flex}
+#listfold{margin-left:6px;padding:4px 8px}
+#list .head>div{display:flex;align-items:center}
+#clockfold{position:absolute;top:-9px;right:20px;width:22px;height:22px;border-radius:50%;border:1px solid var(--panel-brd);background:#1a2233;color:var(--ink-dim);font-size:11px;line-height:1;padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow)}
+#clockfold:hover{background:#2a3450;color:var(--ink)}
+#projbar{position:absolute;top:16px;left:max(50%,480px);transform:translateX(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:6px}
+#projbar .row2{display:flex;gap:10px}
+.seg2{display:flex}
+.seg2 .chip{border-radius:0;background:var(--panel);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.seg2 .chip:first-child{border-radius:8px 0 0 8px}
+.seg2 .chip:last-child{border-radius:0 8px 8px 0;border-left:0}
+.seg2 .chip.on{background:rgba(142,208,255,.2)}
+#projnote,#polarnote{max-width:340px;text-align:center;font-size:11px;color:var(--ink-dim);line-height:1.4;display:none;text-shadow:0 1px 3px #000}
+#polarnote{color:var(--ink);background:rgba(13,18,29,.82);border:1px solid var(--panel-brd);border-radius:9px;padding:4px 11px}
+@media (min-width:821px){
+  body.nolist #list{display:none}
+  body.nolist #legend{left:16px}
+  body.nolist #listtab{display:flex}
+}
 #menu{display:none}
 @media (max-width:820px){
   :root{--clock-h:118px}
@@ -192,6 +225,9 @@ body.carded #views{right:392px}
   #clock .right{flex-direction:row}
   #scrub{flex-basis:100%;height:48px;order:3}
   #legend,#views{display:none}
+  #listfold,#listtab{display:none!important}
+  #projbar{top:46px;left:8px;transform:none;align-items:flex-start}
+  #projnote,#polarnote{text-align:left;max-width:260px}
   #credit{display:none}
 }
 </style>
@@ -204,8 +240,18 @@ body.carded #views{right:392px}
 </div>
 <div id="brand"><h1>Navigators</h1><a class="shelf" href="https://laurencefwhite.github.io/globe-shelf/" title="All the globes">&lsaquo; The Globe Shelf</a><p>Great journeys by sea, over land and across the ice</p></div>
 <button id="menu" class="chip">Journeys</button>
+<div id="projbar">
+  <div class="row2">
+    <div class="seg2" id="modesw"><button class="chip on" data-mode="globe">Globe</button><button class="chip" data-mode="flat">Flat map</button></div>
+    <div class="seg2" id="projsw" style="display:none"><button class="chip on" data-proj="eq" title="Equal area: sizes are true">Equal Earth</button><button class="chip" data-proj="cea" title="Equal area, rectangular (Behrmann)">Equal area</button><button class="chip" data-proj="merc" title="Familiar for sea routes">Mercator</button></div>
+  </div>
+  <div id="projnote">Mercator enlarges areas towards the poles.</div>
+  <div id="polarnote" role="status"></div>
+</div>
+<button id="listtab" class="chip tab" title="Show the list of journeys">Journeys &rsaquo;</button>
+<button id="clocktab" class="chip tab" title="Show the journey clock">Clock &#9652;</button>
 <div id="list" class="panel">
-  <div class="head"><span>Journeys</span><div><button id="grpall" class="chip" title="Collapse or expand every region">Collapse all</button><button id="all" class="chip">Show all</button></div></div>
+  <div class="head"><span>Journeys</span><div><button id="grpall" class="chip" title="Collapse or expand every region">Collapse all</button><button id="all" class="chip">Show all</button><button id="listfold" class="chip" title="Put the list away">&lsaquo;</button></div></div>
   <div class="tools">
     <input id="q" type="search" placeholder="Search journeys, people, places" aria-label="Search journeys" autocomplete="off">
     <div class="tabs"><button class="chip on" data-order="region">By region</button><button class="chip" data-order="date">By date</button></div>
@@ -232,6 +278,7 @@ body.carded #views{right:392px}
 </div>
 <div id="clock" class="panel">
   <button id="clear" aria-label="Clear the journeys" title="Clear the journeys from the timeline">&times;</button>
+  <button id="clockfold" aria-label="Put the clock away" title="Put the clock away">&#9662;</button>
   <div class="left">
     <div class="row"><button id="play" aria-label="Play"><svg viewBox="0 0 16 16"><path id="playicon" d="M4 2.5v11l9-5.5z"/></svg></button>
     <div id="date">–<small>&nbsp;</small></div></div>
@@ -320,37 +367,228 @@ var GL = (window.GlobeGL && !/[?&]gl=0\b/.test(location.search)) ? GlobeGL.creat
 if (GL) glCv.addEventListener('webglcontextlost', function (e) { e.preventDefault(); GL = null; scheduleDraw(); });
 var W = 1, H = 1, DPR = 1, R0 = 1, CX = 0, CY = 0;
 var rotation = [-20, -5], zoom = 1;
-var projection = d3.geoOrthographic().clipAngle(90).precision(0.35);
-var path = d3.geoPath(projection, ctx);
 var FX = [0, 0, 0], FY = [0, 0, 0], viewV = [1, 0, 0];
+
+/* ---- the projection of the current view: one place builds it, and the helpers that differ by view sit beside it.
+   Globe: orthographic, `rotation` = [-lon, -lat] of the centre, `zoom` 1 = the globe fits. Flat map: Equal Earth, the
+   rectangular equal-area map or Mercator (to 80 degrees), one world; `rotation` is still [-lon, -lat] of the centre (the
+   central meridian wraps endlessly, the latitude is held within the map), `zoom` 1 = the whole map fits the window. */
+var MAXLAT = 80, PARALLEL = 30, COSP = Math.cos(PARALLEL * DEG);
+var viewMode = 'globe', flatKind = 'eq', prefKind = null;          /* 'globe' | 'flat'; 'eq' | 'cea' | 'merc'; prefKind is the user's own choice */
+var KINDS = ['eq', 'cea', 'merc'];
+var projGlobe = d3.geoOrthographic().clipAngle(90).precision(0.35);
+var projEq = d3.geoEqualEarth().precision(0.35);
+var projCea = GlobeGL.d3CylindricalEqualArea(PARALLEL).precision(0.35);
+var projMercBase = d3.geoMercator().precision(0.35);
+/* Mercator, with latitudes held inside the map so a pole is not at infinity; the window and the outline cut it at 80 degrees */
+var projMerc = function (ll) { return projMercBase([ll[0], clamp(ll[1], -MAXLAT, MAXLAT)]); };
+projMerc.invert = function (p) { return projMercBase.invert(p); };
+projMerc.precision = function (v) { projMercBase.precision(v); return projMerc; };
+projMerc.stream = function (out) {
+  var inner = projMercBase.stream(out), poly = 0;
+  return {
+    point: function (x, y, z) { inner.point(x, poly ? y : clamp(y, -MAXLAT, MAXLAT), z); },
+    lineStart: function () { inner.lineStart(); }, lineEnd: function () { inner.lineEnd(); },
+    polygonStart: function () { poly = 1; inner.polygonStart(); }, polygonEnd: function () { poly = 0; inner.polygonEnd(); },
+    sphere: function () { inner.sphere(); }
+  };
+};
+var invEq = d3.geoEqualEarth().scale(1).translate([0, 0]);
+var projection = projGlobe;
+var path = d3.geoPath(projection, ctx);
+var flatTy = 0, flatM = null;
+/* the map window: in the flat view nothing of the map is drawn or answers the pointer outside it. It is the free space
+   between the open list, the card, the clock and the view bar (measured). AVW and AVH are its size */
+var WL = 0, WR = 1, WT = 0, WB = 1, AVW = 1, AVH = 1;
+var savedView = {}, fold = { list: false, clock: false };
+function isFlat() { return viewMode === 'flat'; }
+function inWin(x, y) { return !isFlat() || (x >= WL && x <= WR && y >= WT && y <= WB); }
+function GLon() { return !!GL && viewMode === 'globe'; }
+function lsGet(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
+function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+(function () {
+  var v = lsGet('nv-view');
+  if (v && v.pv === 5 && KINDS.indexOf(v.proj) >= 0) { flatKind = v.proj; prefKind = v.proj; }
+})();
+/* unit-scale [x, y] (y up) of a flat projection, radians; x is linear in longitude, which the mesh relies on */
+function rawFlat(dl, phi) {
+  if (flatKind === 'merc') return [dl, Math.log(Math.tan(Math.PI / 4 + clamp(phi, -MAXLAT * DEG, MAXLAT * DEG) / 2))];
+  if (flatKind === 'cea') return [dl * COSP, Math.sin(phi) / COSP];
+  return d3.geoEqualEarthRaw(dl, phi);
+}
+/* the whole map fits the window at zoom 1 (a little inside it) */
+function flatMetrics() {
+  var top = flatKind === 'merc' ? MAXLAT : 90, yTop = rawFlat(0, top * DEG)[1], wW = 2 * rawFlat(Math.PI, 0)[0];
+  var s1 = Math.min(AVW * 0.96 / wW, AVH * 0.96 / (2 * yTop));
+  return { top: top, yTop: yTop, wW: wW, s1: s1, zmin: 1 };
+}
+function flatXW() { return flatM.wW * flatM.s1 * zoom; }
+function latOfY(Y) {
+  if (flatKind === 'merc') return Math.atan(Math.sinh(Y)) / DEG;
+  if (flatKind === 'cea') return Math.asin(clamp(Y * COSP, -1, 1)) / DEG;
+  var t = flatM.yTop; if (Y >= t) return 90; if (Y <= -t) return -90;
+  var r = invEq.invert([0, -Y]); return r && isFinite(r[1]) ? r[1] : (Y > 0 ? 90 : -90);
+}
+/* the map's outline on a context: Equal Earth's curved edge, the others a rectangle (Mercator to 80 degrees) */
+function outline(c) {
+  c.beginPath();
+  if (isFlat() && flatKind !== 'eq') {
+    var s = flatM.s1 * zoom;
+    c.rect(CX - s * flatM.wW / 2, flatTy - s * flatM.yTop, s * flatM.wW, 2 * s * flatM.yTop);
+  } else { var old = path.context(); path.context(c); path({ type: 'Sphere' }); path.context(old); }
+}
+function applyFlat() {
+  projection = flatKind === 'merc' ? projMerc : flatKind === 'cea' ? projCea : projEq;
+  if (path.projection() !== projection) path.projection(projection);
+  flatM = flatMetrics();
+  zoom = clamp(zoom, 1, 40);
+  var s = flatM.s1 * zoom, clon = ((-rotation[0] + 540) % 360) - 180, clat = clamp(-rotation[1], -flatM.top, flatM.top);
+  var hh = s * flatM.yTop, ty = CY + s * rawFlat(0, clat * DEG)[1];
+  /* whole map taller than the window: it slides until a pole is at the edge of the window; shorter: centred */
+  if (2 * hh <= AVH) ty = CY; else ty = clamp(ty, WB - hh, WT + hh);
+  flatTy = ty;
+  rotation = [-clon, -latOfY((ty - CY) / s)];
+  (flatKind === 'merc' ? projMercBase : flatKind === 'cea' ? projCea : projEq).rotate([-clon, 0]).scale(s).translate([CX, ty]);
+}
+/* the latitudes the centre can reach at this zoom (the map is held in the window) */
+function flatLatRange() {
+  var s = flatM.s1 * zoom, lim = flatM.yTop - AVH / (2 * s);
+  return lim <= 0 ? [0, 0] : [latOfY(-lim), latOfY(lim)];
+}
+/* put the map point g.g under the screen point (mx, my) by moving the centre */
+function flatAnchor(gr, mx, my) {
+  applyProjection();
+  var g = gr.g, p = projection(g); if (!p || !isFinite(p[0]) || !isFinite(p[1])) return;
+  mx -= gr.ox; my -= gr.oy;
+  var s = flatM.s1 * zoom, ppd = s * rawFlat(DEG, g[1] * DEG)[0];
+  var ty = flatTy + (my - p[1]), xw = flatXW(), ddx = mx - p[0]; ddx -= xw * Math.round(ddx / xw);
+  rotation = [rotation[0] + ddx / ppd, -latOfY((ty - CY) / s)];
+}
+/* the place under a screen point; on the flat map a point off the map (a corner of Equal Earth, beside a narrow map) takes the nearest
+   place on it, and the offset is kept so the map does not jump */
+function grabPoint(x, y) {
+  if (!isFlat()) { var g0 = projection.invert([x, y]); return g0 && isFinite(g0[0]) && isFinite(g0[1]) ? { g: g0, ox: 0, oy: 0 } : null; }
+  var qx = x, qy = y;
+  for (var i = 0; i < 80; i++) {
+    var g = projection.invert([qx, qy]);
+    if (g && isFinite(g[0]) && isFinite(g[1]) && Math.abs(g[1]) <= flatM.top + 1e-6) {
+      var pp = projection(g);
+      var xw = flatXW(), ddx = pp ? pp[0] - qx : 1e9; ddx -= xw * Math.round(ddx / xw);
+      if (pp && Math.abs(pp[1] - qy) < 1.5 && Math.abs(ddx) < 1.5) return { g: g, ox: x - qx, oy: y - qy };
+    }
+    qx = CX + (qx - CX) * 0.96; qy = flatTy + (qy - flatTy) * 0.96;
+  }
+  return null;
+}
+function zlim() { if (isFlat()) { flatM = flatMetrics(); return [flatM.zmin, 40]; } return [0.6, 30]; }
+/* zoom 1 shows the whole map; on a phone held upright it opens zoomed to fill the height */
+function flatHomeZoom() { var m = flatMetrics(); return narrow ? Math.max(1, AVH * 0.96 / (2 * m.yTop * m.s1)) : 1; }
+function homeView() { return isFlat() ? { rot: [-10, 0], z: flatHomeZoom() } : { rot: [-20, -5], z: 1 }; }
+function goHome() { var h = homeView(); flyTo(h.rot, h.z); }
+/* the view that shows a list of journeys: the middle of the longest-free arc of longitude, and a zoom to hold it */
+function fitFlat(list) {
+  var m = flatMetrics(), pts = []; flatM = m;
+  list.forEach(function (j) { for (var k = 0; k < j.ll.length; k++) pts.push(j.ll[k]); });
+  if (!pts.length) return { ctr: [10, 0], z: m.zmin };
+  var a = pts.map(function (p) { return ((p[0] % 360) + 360) % 360; }).sort(function (x, y) { return x - y; });
+  var n = a.length, gap = -1, gi = 0;
+  for (var i = 0; i < n; i++) { var nx = i + 1 < n ? a[i + 1] : a[0] + 360, g = nx - a[i]; if (g > gap) { gap = g; gi = i; } }
+  var start = gi + 1 < n ? a[gi + 1] : a[0] + 360;
+  var clon = ((start + (360 - gap) / 2 + 540) % 360) - 180;
+  var x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+  pts.forEach(function (p) {
+    var r = rawFlat((((p[0] - clon + 540) % 360) - 180) * DEG, p[1] * DEG);
+    if (r[0] < x0) x0 = r[0]; if (r[0] > x1) x1 = r[0]; if (r[1] < y0) y0 = r[1]; if (r[1] > y1) y1 = r[1];
+  });
+  var z = Math.min(0.8 * AVW / Math.max((x1 - x0) * m.s1, 1), 0.7 * AVH / Math.max((y1 - y0) * m.s1, 1));
+  return { ctr: [clon, latOfY((y0 + y1) / 2)], z: clamp(z, m.zmin, 40) };
+}
 var narrow = false;
+
+/* ---- panels: each way of looking keeps its own choices. g wide globe, f wide flat map, p phone width. null means the
+   default: open, except the list in the flat view where the map would be under FLATMIN px wide with it open. */
+var FOLDS = { g: {}, f: {}, p: {} }, PANELS_W = 300, FLATMIN = 700;
+(function () {
+  var fs = lsGet('nv-fold') || {};
+  if (fs.v === 3) ['g', 'f', 'p'].forEach(function (m) { ['list', 'clock'].forEach(function (k) { if (fs[m] && typeof fs[m][k] === 'boolean') FOLDS[m][k] = fs[m][k]; }); });
+  else ['list', 'clock'].forEach(function (k) { if (typeof fs[k] === 'boolean') FOLDS.g[k] = fs[k]; });
+})();
+function foldMode() { return narrow ? 'p' : isFlat() ? 'f' : 'g'; }
+function foldDefault(m, k) { return k === 'list' && m === 'f' && W - PANELS_W < FLATMIN; }
+function syncFold() {
+  var m = foldMode();
+  ['list', 'clock'].forEach(function (k) {
+    fold[k] = typeof FOLDS[m][k] === 'boolean' ? FOLDS[m][k] : foldDefault(m, k);
+    document.body.classList.toggle(k === 'list' ? 'nolist' : 'noclock', fold[k]);
+  });
+}
+function setFold(k, v) {
+  FOLDS[foldMode()][k] = !!v;
+  lsSet('nv-fold', { v: 3, g: FOLDS.g, f: FOLDS.f, p: FOLDS.p });
+  relayout(true);
+}
 
 function resize() {
   W = window.innerWidth; H = window.innerHeight; DPR = Math.min(window.devicePixelRatio || 1, 2);
   narrow = W <= 820;
   cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
   if (GL) GL.resize(W, H, DPR); else { glCv.width = 1; glCv.height = 1; }
-  var clockH = narrow ? 134 : 144;
-  var left = narrow ? 0 : 300, right = (!narrow && cardOpen()) ? 390 : 0;
-  document.body.classList.toggle('carded', cardOpen());
-  CX = left + (W - left - right) / 2; CY = (H - clockH) / 2 + (narrow ? 22 : 8);
-  R0 = Math.max(80, Math.min((W - left - right) * 0.46, (H - clockH) * 0.44));
-  sizeScrub();
-  scheduleDraw();
+  relayout(false);
 }
 function cardOpen() { return document.getElementById('card').classList.contains('show'); }
+/* the free space is what the open panels, the clock and the card actually leave, measured; the globe and the map are centred in it */
+function rectOf(id) { var e = document.getElementById(id); if (!e || !e.getClientRects().length) return null; var r = e.getBoundingClientRect(); return r.width && r.height ? r : null; }
+var LT = null, layAnim = null, GAP = 12;
+function layoutTarget() {
+  var l = narrow ? null : rectOf('list'), c = narrow || !cardOpen() ? null : rectOf('card'), k = rectOf('clock'), pb = rectOf('projbar');
+  var L = l ? l.right + GAP : 0, R = c ? c.left - GAP : W, clockH = fold.clock ? 30 : narrow ? 134 : 144;
+  var T = (pb ? pb.bottom : 50) + 6, B = Math.max((k ? k.top : H - 42) - GAP, T + 160);
+  var t = { L: L, R: R, T: T, B: B, R0: Math.max(80, Math.min((R - L) * 0.46, (H - clockH) * 0.44)) };
+  if (isFlat()) { t.CX = (L + R) / 2; t.CY = (T + B) / 2; }
+  else { t.CX = L + (R - L) / 2; t.CY = (H - clockH) / 2 + (narrow ? 22 : 8); }
+  return t;
+}
+var LKEYS = ['L', 'R', 'T', 'B', 'CX', 'CY', 'R0'];
+function sameLayout(a, b) { return LKEYS.every(function (k) { return Math.abs(a[k] - b[k]) < 2; }); }
+function applyLayout(t) {
+  WL = t.L; WR = t.R; WT = t.T; WB = t.B; AVW = Math.max(WR - WL, 160); AVH = Math.max(WB - WT, 160);
+  CX = t.CX; CY = t.CY; R0 = t.R0;
+}
+function relayout(animate) {
+  syncFold();
+  document.body.classList.toggle('carded', cardOpen());
+  var t = layoutTarget();
+  if (!LT || !animate) { LT = t; layAnim = null; applyLayout(t); }
+  else if (!sameLayout(LT, t)) { layAnim = { from: { L: WL, R: WR, T: WT, B: WB, CX: CX, CY: CY, R0: R0 }, to: t, t0: 0 }; LT = t; }
+  sizeScrub(); scheduleDraw();
+}
+function stepLayout(now) {
+  if (!layAnim) return false;
+  if (!layAnim.t0) layAnim.t0 = now;
+  var u = Math.min(1, (now - layAnim.t0) / 240), e = 1 - Math.pow(1 - u, 3), a = layAnim.from, b = layAnim.to, o = {};
+  LKEYS.forEach(function (k) { o[k] = a[k] + (b[k] - a[k]) * e; });
+  applyLayout(o);
+  if (u >= 1) layAnim = null;
+  return u < 1;
+}
 function applyProjection() {
+  if (isFlat()) { applyFlat(); return; }
+  projection = projGlobe;
+  if (path.projection() !== projection) path.projection(projection);
   projection.scale(R0 * zoom).translate([CX, CY]).rotate(rotation);
   var r = R0 * zoom, dl = rotation[0] * DEG, dp = rotation[1] * DEG;
   FX = [r * Math.sin(dl), r * Math.cos(dl), 0];
   FY = [-r * Math.sin(dp) * Math.cos(dl), r * Math.sin(dp) * Math.sin(dl), -r * Math.cos(dp)];
   viewV = unitv([-rotation[0], -rotation[1]]);
 }
-function visible(ll) { var u = unitv(ll); return u[0] * viewV[0] + u[1] * viewV[1] + u[2] * viewV[2] > 0.02; }
+function visible(ll) {
+  if (isFlat()) { var q = projection(ll); return q[0] > -30 && q[0] < W + 30 && q[1] > -30 && q[1] < H + 30; }
+  var u = unitv(ll); return u[0] * viewV[0] + u[1] * viewV[1] + u[2] * viewV[2] > 0.02;
+}
 
 /* ------------------------------------------------------------ base layers */
 var PAL = {
-  ocean0: '#11263d', ocean1: '#050d1a', land: '#3e403e',
+  ocean0: '#11263d', ocean1: '#050d1a', oceanFlat: 'rgb(13,29,49)', land: '#3e403e',
   coast: 'rgba(214,226,240,.34)', coastHi: 'rgba(214,226,240,.5)', river: 'rgba(120,175,230,.42)',
   grat: 'rgba(170,205,240,.08)', rim: 'rgba(150,205,255,.40)', shelf: 'rgba(196,212,228,.55)'
 };
@@ -451,7 +689,8 @@ function setActive(list, keepTime) {
   fresh.forEach(function (j) { if (!grpOpen(j.group)) grpSet(j.group, true); });
   renderList(); renderCard(); updateHash();
   if (fresh.length) { var rw = document.querySelector('#jlist .jrow[data-id="' + fresh[0].id + '"]'); if (rw && rw.scrollIntoView) rw.scrollIntoView({ block: 'nearest' }); }
-  sizeScrub(); resize();
+  polarCheck();
+  relayout(true);
 }
 function selectJourney(id, t) {
   var j = BYID[id]; if (!j) return;
@@ -503,7 +742,7 @@ var activeSet = null;
 function showAll() {
   activeSet = null; active = []; focus = null; story = null; stopPlay(); align = false; setOffsets(); mapsOn = {};
   document.getElementById('card').classList.remove('show');
-  renderList(); updateHash(); resize(); tickUI();
+  renderList(); updateHash(); relayout(true); tickUI();
 }
 
 /* ------------------------------------------------------------ fly */
@@ -513,9 +752,10 @@ function fitTo(list) { var f = fitOf(list); flyTo([-f.ctr[0], -f.ctr[1]], f.z); 
 function goTo(list) {
   follow = true; showFollow();
   var f = fitOf(list), t = followTarget() || f.ctr;
-  flyTo([-t[0], -t[1]], list.length === 1 ? clamp(f.z * 1.3, 1.5, 8) : f.z);
+  flyTo([-t[0], -t[1]], isFlat() ? (list.length === 1 ? clamp(f.z * 1.3, flatMetrics().zmin, 12) : f.z) : list.length === 1 ? clamp(f.z * 1.3, 1.5, 8) : f.z);
 }
 function fitOf(list) {
+  if (isFlat()) return fitFlat(list);
   var sx = 0, sy = 0, sz = 0;
   list.forEach(function (j) { var u = unitv(j.centre); sx += u[0]; sy += u[1]; sz += u[2]; });
   var m = Math.hypot(sx, sy, sz) || 1, c = [sx / m, sy / m, sz / m], far = 0;
@@ -539,7 +779,9 @@ function stepFollow(dt) {
   if (!follow || fly || drag || pinch || !active.length) return false;
   if (performance.now() < followHold) return true;
   var t = followTarget(); if (!t) return false;
-  var dx = ((-t[0] - rotation[0]) % 360 + 540) % 360 - 180, dy = -t[1] - rotation[1];
+  var tlat = t[1];
+  if (isFlat()) { flatM = flatMetrics(); var lr = flatLatRange(); tlat = clamp(tlat, lr[0], lr[1]); }
+  var dx = ((-t[0] - rotation[0]) % 360 + 540) % 360 - 180, dy = -tlat - rotation[1];
   if (Math.abs(dx) < 0.005 && Math.abs(dy) < 0.005) return false;
   var k = 1 - Math.exp(-dt * 4);
   rotation = [rotation[0] + dx * k, clamp(rotation[1] + dy * k, -90, 90)];
@@ -571,7 +813,8 @@ var lastFrame = 0;
 function frame(t) {
   drawQueued = false;
   var dt = Math.min(0.1, lastFrame ? (t - lastFrame) / 1000 : 0.016); lastFrame = t;
-  var more = stepFly(t);
+  var more = stepLayout(t);
+  more = stepFly(t) || more;
   if (playing) more = stepPlay(t) || more;
   more = stepFollow(dt) || more;
   if (more) lastFrame = t; else lastFrame = 0;
@@ -582,21 +825,35 @@ function frame(t) {
 function draw() {
   var t0 = performance.now();
   applyProjection();
+  var flat = isFlat();
   wantLand10();
   var r = R0 * zoom, cx = CX, cy = CY;
   ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
   ctx.clearRect(0, 0, W, H);
   projection.precision(interacting ? 1.2 : 0.35);
+  /* the flat map is drawn only inside its window: 2D by a clip rect, WebGL by a clip-path on its canvas */
+  glCv.style.clipPath = flat ? 'inset(' + WT.toFixed(1) + 'px ' + (W - WR).toFixed(1) + 'px ' + (H - WB).toFixed(1) + 'px ' + WL.toFixed(1) + 'px)' : '';
+  if (flat) { ctx.save(); ctx.beginPath(); ctx.rect(WL, WT, WR - WL, WB - WT); ctx.clip(); }
 
   /* atmosphere */
-  var ag = ctx.createRadialGradient(cx, cy, r * 0.985, cx, cy, r * 1.17);
-  ag.addColorStop(0, 'rgba(112,176,255,.28)'); ag.addColorStop(0.35, 'rgba(90,150,235,.10)'); ag.addColorStop(1, 'rgba(70,130,220,0)');
-  ctx.fillStyle = ag; ctx.beginPath(); ctx.arc(cx, cy, r * 1.17, 0, 2 * Math.PI); ctx.arc(cx, cy, r * 0.985, 0, 2 * Math.PI, true); ctx.fill();
+  if (!flat) {
+    var ag = ctx.createRadialGradient(cx, cy, r * 0.985, cx, cy, r * 1.17);
+    ag.addColorStop(0, 'rgba(112,176,255,.28)'); ag.addColorStop(0.35, 'rgba(90,150,235,.10)'); ag.addColorStop(1, 'rgba(70,130,220,0)');
+    ctx.fillStyle = ag; ctx.beginPath(); ctx.arc(cx, cy, r * 1.17, 0, 2 * Math.PI); ctx.arc(cx, cy, r * 0.985, 0, 2 * Math.PI, true); ctx.fill();
+  }
 
   var gr = Math.min(r * 1.05, Math.hypot(W, H) * 0.7);
-  if (GL) {
-    GL.frame(FX, FY, cx, cy, r, viewV);
-    GL.ocean(GLC.ocean0, GLC.ocean1, cx - gr * 0.28, cy - gr * 0.32, gr * 0.06, cx, cy, gr, GL.hasMask() ? GLC.land : null);
+  var flatGL = false;
+  if (flat && GL) {
+    flatGL = GL.frameFlat({ kind: flatKind === 'merc' ? 'mercator' : flatKind === 'cea' ? 'cylindricalEqualArea' : 'equalEarth', centreLon: -rotation[0], scale: flatM.s1 * zoom, tx: CX, ty: flatTy, latClamp: MAXLAT, parallel: PARALLEL });
+    if (flatGL) GL.ocean(GLC.ocean0, GLC.ocean1, 0, 0, 0, 0, 0, 1, GL.hasMask() ? GLC.land : null);
+  }
+  glCv.style.visibility = flat && !flatGL ? 'hidden' : '';
+  if (flatGL || GLon()) {
+    if (!flatGL) {
+      GL.frame(FX, FY, cx, cy, r, viewV);
+      GL.ocean(GLC.ocean0, GLC.ocean1, cx - gr * 0.28, cy - gr * 0.32, gr * 0.06, cx, cy, gr, GL.hasMask() ? GLC.land : null);
+    }
     GL.drawLines(gratGL, GLC.grat);
     var maxRank = zoom < 1.6 ? 2 : zoom < 3 ? 4 : zoom < 6 ? 5 : 6;
     for (var k = 0; k <= maxRank; k++) if (riverGL[k]) GL.drawLines(riverGL[k], GLC.river);
@@ -604,7 +861,7 @@ function draw() {
     GL.drawLines(shelfGL, GLC.coast);
   } else {
     /* without WebGL the base costs a hundred milliseconds, so it is kept and reused while only the clock moves */
-    var key = [W, H, DPR, rotation[0], rotation[1], zoom, interacting].join();
+    var key = [W, H, DPR, rotation[0], rotation[1], zoom, interacting, viewMode, flatKind, CX, CY, flatTy, AVW, AVH].join();
     if (key !== baseKey) {
       baseKey = key;
       if (!baseCv) baseCv = document.createElement('canvas');
@@ -612,9 +869,15 @@ function draw() {
       var b = baseCv.getContext('2d');
       b.setTransform(DPR, 0, 0, DPR, 0, 0);
       path.context(b);
-      b.beginPath(); path({ type: 'Sphere' });
-      var og = b.createRadialGradient(cx - gr * 0.28, cy - gr * 0.32, gr * 0.06, cx, cy, gr);
-      og.addColorStop(0, PAL.ocean0); og.addColorStop(1, PAL.ocean1); b.fillStyle = og; b.fill();
+      {
+      b.save();
+      outline(b);
+      if (flat) b.fillStyle = PAL.oceanFlat;
+      else {
+        var og = b.createRadialGradient(cx - gr * 0.28, cy - gr * 0.32, gr * 0.06, cx, cy, gr);
+        og.addColorStop(0, PAL.ocean0); og.addColorStop(1, PAL.ocean1); b.fillStyle = og;
+      }
+      b.fill();
       b.beginPath(); path(land50); b.fillStyle = PAL.land; b.fill();
       b.beginPath(); path(shelves); b.fillStyle = 'rgba(160,176,192,.8)'; b.fill();
       /* the detailed coast costs a second a frame on the processor, so 2D keeps to the 50m one */
@@ -625,14 +888,22 @@ function draw() {
         b.beginPath(); for (var q = 0; q <= mr; q++) if (riverGeo[q]) path(riverGeo[q]);
         b.strokeStyle = PAL.river; b.lineWidth = 0.6; b.stroke();
       }
+      b.restore();
+      }
       path.context(ctx);
     }
     ctx.drawImage(baseCv, 0, 0, W, H);
   }
-  ctx.beginPath(); ctx.arc(cx, cy, r, 0, 2 * Math.PI); ctx.lineWidth = 1; ctx.strokeStyle = PAL.rim; ctx.stroke();
+  if (flat) { outline(ctx); ctx.lineWidth = 1; ctx.strokeStyle = PAL.rim; ctx.stroke(); }
+  else { ctx.beginPath(); ctx.arc(cx, cy, r, 0, 2 * Math.PI); ctx.lineWidth = 1; ctx.strokeStyle = PAL.rim; ctx.stroke(); }
 
   drawMaps();
   drawJourneys();
+  if (flat) {
+    ctx.restore();
+    /* a faint frame shows where the map ends only when it has been zoomed in past the whole */
+    if (zoom > 1.02) { ctx.strokeStyle = 'rgba(255,255,255,.09)'; ctx.lineWidth = 1; ctx.strokeRect(WL + 0.5, WT + 0.5, WR - WL - 1, WB - WT - 1); }
+  }
   placePlates();
   lastDrawMs = performance.now() - t0;
 }
@@ -674,31 +945,76 @@ function drawMaps() {
   if (mapCv.width !== cv.width || mapCv.height !== cv.height) { mapCv.width = cv.width; mapCv.height = cv.height; }
   tc = mapCv.getContext('2d');
   tc.setTransform(1, 0, 0, 1, 0, 0); tc.clearRect(0, 0, mapCv.width, mapCv.height); tc.setTransform(DPR, 0, 0, DPR, 0, 0);
+  var flat = isFlat();
   MAPS.forEach(function (m) {
     if (!mapsOn[m.id] || m.mode !== 'warp') return;
     var im = mapImage(m); if (!im.complete || !im.naturalWidth) return;
-    var b = m.bbox, step = clamp(5 / zoom, 0.4, 5);
-    var nx = Math.max(2, Math.ceil((b[2] - b[0]) / step)), ny = Math.max(2, Math.ceil((b[3] - b[1]) / step));
-    var iw = im.naturalWidth, ih = im.naturalHeight, row = [], prev = null;
-    for (var j = 0; j <= ny; j++) {
-      row = [];
-      var lat = b[3] - (b[3] - b[1]) * j / ny;
-      for (var i = 0; i <= nx; i++) {
-        var ll = [b[0] + (b[2] - b[0]) * i / nx, lat];
-        row.push(visible(ll) ? projection(ll) : null);
-      }
-      if (prev) for (i = 0; i < nx; i++) {
-        var a = prev[i], c = prev[i + 1], d = row[i], e = row[i + 1];
-        if (!a || !c || !d || !e) continue;
-        if (Math.max(a[0], c[0], d[0], e[0]) < 0 || Math.min(a[0], c[0], d[0], e[0]) > W || Math.max(a[1], c[1], d[1], e[1]) < 0 || Math.min(a[1], c[1], d[1], e[1]) > H) continue;
-        var u0 = iw * i / nx, u1 = iw * (i + 1) / nx, v0 = ih * (j - 1) / ny, v1 = ih * j / ny;
-        tri(im, a, c, d, [u0, v0], [u1, v0], [u0, v1]);
-        tri(im, c, e, d, [u1, v0], [u1, v1], [u0, v1]);
-      }
-      prev = row;
-    }
+    if (flat) meshFlat(m, im); else meshGlobe(m, im);
   });
-  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = mapAlpha; ctx.drawImage(mapCv, 0, 0); ctx.restore();
+  ctx.save();
+  ctx.globalAlpha = mapAlpha;
+  if (flat) {
+    ctx.save(); ctx.setTransform(DPR, 0, 0, DPR, 0, 0); outline(ctx); ctx.clip();
+    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(mapCv, 0, 0); ctx.restore();
+  } else { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(mapCv, 0, 0); }
+  ctx.restore();
+}
+function meshGlobe(m, im) {
+  var b = m.bbox, step = clamp(5 / zoom, 0.4, 5);
+  var nx = Math.max(2, Math.ceil((b[2] - b[0]) / step)), ny = Math.max(2, Math.ceil((b[3] - b[1]) / step));
+  var iw = im.naturalWidth, ih = im.naturalHeight, row = [], prev = null;
+  for (var j = 0; j <= ny; j++) {
+    row = [];
+    var lat = b[3] - (b[3] - b[1]) * j / ny;
+    for (var i = 0; i <= nx; i++) {
+      var ll = [b[0] + (b[2] - b[0]) * i / nx, lat];
+      row.push(visible(ll) ? projection(ll) : null);
+    }
+    if (prev) for (i = 0; i < nx; i++) {
+      var a = prev[i], c = prev[i + 1], d = row[i], e = row[i + 1];
+      if (!a || !c || !d || !e) continue;
+      if (Math.max(a[0], c[0], d[0], e[0]) < 0 || Math.min(a[0], c[0], d[0], e[0]) > W || Math.max(a[1], c[1], d[1], e[1]) < 0 || Math.min(a[1], c[1], d[1], e[1]) > H) continue;
+      var u0 = iw * i / nx, u1 = iw * (i + 1) / nx, v0 = ih * (j - 1) / ny, v1 = ih * j / ny;
+      tri(im, a, c, d, [u0, v0], [u1, v0], [u0, v1]);
+      tri(im, c, e, d, [u1, v0], [u1, v1], [u0, v1]);
+    }
+    prev = row;
+  }
+}
+/* on the flat map the lat/lon mesh goes through the flat projection's own distortion. Longitude is linear in x, so each
+   row is a latitude with a pixels-per-degree; rows are finer towards the poles for Mercator; a cell across the seam is
+   drawn again a world over, and the whole is clipped to the map's outline */
+function meshFlat(m, im) {
+  var b = m.bbox, s = flatM.s1 * zoom, merc = flatKind === 'merc', clon = -rotation[0];
+  var step = clamp(26 / (s * DEG), 0.4, 5), iw = im.naturalWidth, ih = im.naturalHeight;
+  var lats = [], lat, j, i;
+  if (merc) {
+    /* Mercator stops at 80 degrees: the part of a map beyond it is left off, the rest keeps its place in the image */
+    var hi = Math.min(b[3], MAXLAT), lo = Math.max(b[1], -MAXLAT);
+    if (hi <= lo) return;
+    lat = hi;
+    while (lat > lo) { lats.push(lat); lat -= step * Math.max(Math.cos(clamp(lat, -80, 80) * DEG), 0.2); }
+    lats.push(lo);
+  } else {
+    var ny = Math.max(2, Math.ceil((b[3] - b[1]) / step));
+    for (j = 0; j <= ny; j++) lats.push(b[3] - (b[3] - b[1]) * j / ny);
+  }
+  var rows = lats.map(function (la) { return { ppd: s * rawFlat(DEG, la * DEG)[0], y: flatTy - s * rawFlat(0, la * DEG)[1], v: ih * (b[3] - la) / (b[3] - b[1]) }; });
+  var nx = Math.max(2, Math.ceil((b[2] - b[0]) / step)), dw = (b[2] - b[0]) / nx;
+  for (i = 0; i < nx; i++) {
+    var l0 = b[0] + dw * i, kc = -Math.round((l0 + dw / 2 - clon) / 360), shifts = [kc, kc - 1, kc + 1, kc - 2, kc + 2];
+    var u0 = iw * i / nx, u1 = iw * (i + 1) / nx;
+    for (var q = 0; q < shifts.length; q++) {
+      var d0 = l0 - clon + 360 * shifts[q], d1 = d0 + dw;
+      for (j = 1; j < rows.length; j++) {
+        var ra = rows[j - 1], rb = rows[j];
+        var xa = CX + ra.ppd * d0, xc = CX + ra.ppd * d1, xd = CX + rb.ppd * d0, xe = CX + rb.ppd * d1;
+        if (Math.max(xa, xc, xd, xe) < 0 || Math.min(xa, xc, xd, xe) > W || rb.y < 0 || ra.y > H) continue;
+        tri(im, [xa, ra.y], [xc, ra.y], [xd, rb.y], [u0, ra.v], [u1, ra.v], [u0, rb.v]);
+        tri(im, [xc, ra.y], [xe, rb.y], [xd, rb.y], [u1, ra.v], [u1, rb.v], [u0, rb.v]);
+      }
+    }
+  }
 }
 function tri(im, p0, p1, p2, t0, t1, t2) {
   var du1 = t1[0] - t0[0], dv1 = t1[1] - t0[1], du2 = t2[0] - t0[0], dv2 = t2[1] - t0[1], det = du1 * dv2 - du2 * dv1;
@@ -729,13 +1045,14 @@ function placePlates() {
       platesEl.appendChild(el);
     }
     var ll = m.anchor, vis = visible(ll), p = vis ? projection(ll) : [CX, CY];
-    var L = narrow ? 8 : 304, Rr = W - (!narrow && cardOpen() ? 392 : 8);
+    var L = narrow ? 8 : Math.max(16, WL + 4), Rr = narrow ? W - 8 : Math.min(W - 8, WR - 4);
+    var vt = isFlat() ? WT + 4 : 60, vb = isFlat() ? WB - 4 : H - 160;
     /* sized with the land, so it grows and shrinks as the globe is zoomed; kept between the panels only while it
        fits there, and past that left over its own ground */
-    var w = Math.max(160, m.scale_deg * DEG * R0 * zoom), h = w * m.h / m.w;
+    var w = Math.max(160, m.scale_deg * (isFlat() ? flatM.s1 * zoom * rawFlat(DEG, ll[1] * DEG)[0] : DEG * R0 * zoom)), h = w * m.h / m.w;
     el.style.display = 'block'; el.style.width = Math.round(w) + 'px';
     el.style.left = Math.round(w < Rr - L - 16 ? clamp(p[0], L + w / 2 + 8, Rr - w / 2 - 8) : p[0]) + 'px';
-    el.style.top = Math.round(h < H - 220 ? clamp(p[1], 60 + h / 2, H - 160 - h / 2) : p[1]) + 'px';
+    el.style.top = Math.round(h < vb - vt ? clamp(p[1], vt + h / 2, vb - h / 2) : p[1]) + 'px';
     el.style.opacity = mapAlpha;
   });
 }
@@ -765,6 +1082,10 @@ function toggleMap(id) {
 
 function drawJourneys() {
   pins = []; heads = [];
+  drawJourneysOnce();
+  drawLabels();
+}
+function drawJourneysOnce() {
   var showing = active.length ? active : JOURNEYS;
   var ids = {}; active.forEach(function (j) { ids[j.id] = 1; });
   ctx.lineJoin = 'round';
@@ -831,12 +1152,14 @@ function drawJourneys() {
     ctx.lineWidth = 2; ctx.strokeStyle = j.colour; ctx.stroke();
     heads.push({ x: hp[0], y: hp[1], j: j, st: st });
   });
-  /* labels last, so no route crosses them */
+}
+/* labels last, so no route crosses them */
+function drawLabels() {
   heads.forEach(function (h, k) {
     var j = h.j, st = h.st;
     var name = shortName(j), sub = st.before ? 'sets out ' + fmt(j.t0, true) : st.after ? 'journey ended' : st.held ? 'held · ' + (st.held.place || '') : (st.place || '');
     ctx.font = '600 12px ' + FONT; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
-    var dy = heads.length > 1 && k === 1 && Math.abs(heads[0].y - h.y) < 30 && Math.abs(heads[0].x - h.x) < 160 ? 30 : 0;
+    var sib = heads, dy = sib.length > 1 && sib.indexOf(h) === 1 && Math.abs(sib[0].y - h.y) < 30 && Math.abs(sib[0].x - h.x) < 160 ? 30 : 0;
     var x = h.x + 12, y = h.y - 6 + dy;
     halo(name, x, y, '#fff');
     ctx.font = '400 11px ' + FONT;
@@ -862,15 +1185,29 @@ function dot(ll, rad, col, a) {
 }
 
 /* ------------------------------------------------------------ hit testing */
+/* the route as points a couple of degrees apart along its great circles, so a flat map's bent lines can be hit */
+function denseOf(j) {
+  if (j.dense) return j.dense;
+  var out = [];
+  for (var k = 0; k < j.ll.length; k++) {
+    if (k) {
+      var a = j.ll[k - 1], b = j.ll[k], n = Math.min(80, Math.floor(d3.geoDistance(a, b) / DEG / 2));
+      if (n > 0) { var it = d3.geoInterpolate(a, b); for (var q = 1; q <= n; q++) out.push(it(q / (n + 1))); }
+    }
+    out.push(j.ll[k]);
+  }
+  return (j.dense = out);
+}
 function nearestRoute(mx, my) {
-  var best = null, bd = 10 * 10;
+  var best = null, bd = 10 * 10, flat = isFlat();
+  var seam = flat ? flatM.wW * flatM.s1 * zoom * 0.5 : 0;
   var list = active.length ? JOURNEYS.filter(function (j) { return active.indexOf(j) < 0; }) : JOURNEYS;
   list.forEach(function (j) {
-    var prev = null;
-    for (var k = 0; k < j.ll.length; k++) {
-      var ll = j.ll[k];
-      if (!visible(ll)) { prev = null; continue; }
-      var p = projection(ll);
+    var prev = null, pts = flat ? denseOf(j) : j.ll;
+    for (var k = 0; k < pts.length; k++) {
+      var ll = pts[k], p;
+      if (flat) { p = projection(ll); if (!(p[0] > -30 && p[0] < W + 30 && p[1] > -30 && p[1] < H + 30)) { prev = null; continue; } if (prev && Math.abs(p[0] - prev[0]) > seam) prev = null; }
+      else { if (!visible(ll)) { prev = null; continue; } p = projection(ll); }
       if (prev) {
         var dx = p[0] - prev[0], dy = p[1] - prev[1], L = dx * dx + dy * dy;
         var f = L ? clamp(((mx - prev[0]) * dx + (my - prev[1]) * dy) / L, 0, 1) : 0;
@@ -904,14 +1241,15 @@ function years(j) {
 /* ------------------------------------------------------------ interaction */
 var pointers = {}, drag = null, pinch = null, moved = false;
 cv.addEventListener('pointerdown', function (e) {
+  if (!inWin(e.clientX, e.clientY)) return;
   cv.setPointerCapture(e.pointerId);
   pointers[e.pointerId] = [e.clientX, e.clientY];
   var ids = Object.keys(pointers);
   fly = null; moved = false;
-  if (ids.length === 1) drag = { x: e.clientX, y: e.clientY, rot: rotation.slice() };
+  if (ids.length === 1) drag = { x: e.clientX, y: e.clientY, rot: rotation.slice(), g: isFlat() ? grabPoint(e.clientX, e.clientY) : null };
   else if (ids.length === 2) {
     var a = pointers[ids[0]], b = pointers[ids[1]];
-    pinch = { d: Math.hypot(a[0] - b[0], a[1] - b[1]), z: zoom }; drag = null;
+    pinch = { d: Math.hypot(a[0] - b[0], a[1] - b[1]), z: zoom, g: isFlat() ? grabPoint((a[0] + b[0]) / 2, (a[1] + b[1]) / 2) : null }; drag = null;
   }
 });
 cv.addEventListener('pointermove', function (e) {
@@ -919,16 +1257,22 @@ cv.addEventListener('pointermove', function (e) {
   if (pinch) {
     var ids = Object.keys(pointers); if (ids.length < 2) return;
     var a = pointers[ids[0]], b = pointers[ids[1]];
-    zoom = clamp(pinch.z * Math.hypot(a[0] - b[0], a[1] - b[1]) / pinch.d, 0.6, 30); moved = true; interacting = true; scheduleDraw(); return;
+    var zl = zlim(); zoom = clamp(pinch.z * Math.hypot(a[0] - b[0], a[1] - b[1]) / pinch.d, zl[0], zl[1]);
+    if (isFlat() && pinch.g) flatAnchor(pinch.g, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2);
+    moved = true; interacting = true; scheduleDraw(); return;
   }
   if (drag) {
     var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
     if (Math.abs(dx) + Math.abs(dy) > 3) { moved = true; interacting = true; cv.classList.add('dragging'); if (follow) { follow = false; showFollow(); } }
     if (!moved) return;
-    var k = 180 / Math.PI / (R0 * zoom);
-    rotation = [drag.rot[0] + dx * k, clamp(drag.rot[1] - dy * k, -90, 90)];
+    if (isFlat()) { if (drag.g) flatAnchor(drag.g, e.clientX, e.clientY); }
+    else {
+      var k = 180 / Math.PI / (R0 * zoom);
+      rotation = [drag.rot[0] + dx * k, clamp(drag.rot[1] - dy * k, -90, 90)];
+    }
     hideTip(); scheduleDraw(); return;
   }
+  if (!inWin(e.clientX, e.clientY)) { clearTimeout(dwell.timer); dwell.j = null; if (hover) { hover = null; scheduleDraw(); } cv.classList.remove('over'); hideTip(); return; }
   var p = pinAt(e.clientX, e.clientY);
   if (p) {
     hover = null; cv.classList.add('over');
@@ -972,6 +1316,7 @@ cv.addEventListener('pointerup', endPointer);
 cv.addEventListener('pointercancel', endPointer);
 cv.addEventListener('pointerleave', function () { clearTimeout(dwell.timer); dwell.j = null; if (hover) { hover = null; scheduleDraw(); } hideTip(); });
 function click(x, y, shift) {
+  if (!inWin(x, y)) return;
   var p = pinAt(x, y);
   if (p && p.c) { openStory(p.j, p.c); return; }
   if (p && p.claim) { focus = p.j; story = { j: p.j, claim: p.claim }; renderCard(); return; }
@@ -985,9 +1330,13 @@ function click(x, y, shift) {
 }
 var wheelTimer = null;
 cv.addEventListener('wheel', function (e) {
-  e.preventDefault(); fly = null;
+  e.preventDefault();
+  if (!inWin(e.clientX, e.clientY)) return;
+  fly = null;
   var f = Math.exp(-e.deltaY * (e.deltaMode === 1 ? 0.05 : 0.0015));
-  zoom = clamp(zoom * f, 0.6, 30);
+  var zl = zlim(), g = isFlat() ? grabPoint(e.clientX, e.clientY) : null;
+  zoom = clamp(zoom * f, zl[0], zl[1]);
+  if (g) flatAnchor(g, e.clientX, e.clientY);
   interacting = true; clearTimeout(wheelTimer);
   wheelTimer = setTimeout(function () { interacting = false; scheduleDraw(); }, 160);
   scheduleDraw();
@@ -1191,8 +1540,6 @@ document.addEventListener('keydown', function (e) {
 
 /* ------------------------------------------------------------ list */
 var listOrder = 'region', query = '', showSets = false;
-function lsGet(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
-function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
 var grpState = lsGet('nv-groups') || {};
 function grpOpen(id) { return grpState[id] !== false; }
 function grpSet(id, on) { grpState[id] = !!on; lsSet('nv-groups', grpState); }
@@ -1273,21 +1620,21 @@ document.getElementById('jlist').addEventListener('click', function (e) {
   if (narrow) document.getElementById('list').classList.remove('open');
 });
 document.getElementById('clear').addEventListener('click', function () { showAll(); });
-document.getElementById('all').addEventListener('click', function () { showAll(); flyTo([-20, -5], 1); });
+document.getElementById('all').addEventListener('click', function () { showAll(); goHome(); });
 document.getElementById('menu').addEventListener('click', function () { document.getElementById('list').classList.toggle('open'); });
 document.getElementById('views').addEventListener('click', function (e) {
   var v = e.target.dataset.view; if (!v) return;
   if (v === 'follow') { follow = !follow; showFollow(); scheduleDraw(); return; }
   follow = false; showFollow();
-  if (v === 'north') flyTo([rotation[0], -90], Math.max(zoom, 1.4));
-  else if (v === 'south') flyTo([rotation[0], 90], Math.max(zoom, 1.4));
+  if (v === 'north') flyTo([rotation[0], -90], Math.max(zoom, isFlat() ? 2.5 : 1.4));
+  else if (v === 'south') flyTo([rotation[0], 90], Math.max(zoom, isFlat() ? 2.5 : 1.4));
   else if (active.length) fitTo(active);
-  else flyTo([-20, -5], 1);
+  else goHome();
 });
 
 /* ------------------------------------------------------------ card */
 var cardEl = document.getElementById('card');
-function closeCard() { cardEl.classList.remove('show'); resize(); }
+function closeCard() { cardEl.classList.remove('show'); relayout(true); }
 function openStory(j, c) {
   if (active.length < 2 || active.indexOf(j) < 0) focus = j;
   story = { j: j, c: c };
@@ -1338,7 +1685,7 @@ function renderCard() {
   cardEl.innerHTML = h.join('');
   cardEl.classList.add('show');
   renderStatus();
-  if (!was) resize();
+  if (!was) relayout(true);
 }
 /* side by side, the stories reached so far on every journey, newest first */
 function feedHtml() {
@@ -1425,14 +1772,90 @@ function soundTick() {
   });
 });
 
+/* ------------------------------------------------------------ view switch and folding panels */
+var polarSeen = {}, polarTimer = 0;
+function polarJ(j) {
+  if (j.polar == null) j.polar = j.ll.some(function (p) { return Math.abs(p[1]) > MAXLAT; }) || j.claims.some(function (c) { return Math.abs(c.lat) > MAXLAT; });
+  return j.polar;
+}
+function showPolarNote(text) {
+  var el = document.getElementById('polarnote');
+  clearTimeout(polarTimer);
+  el.textContent = text; el.style.display = text ? 'block' : 'none';
+  if (text) polarTimer = setTimeout(function () { el.style.display = 'none'; }, 9000);
+}
+function polarNames(list) { return list.map(function (j) { return shortName(j); }).join(' and '); }
+/* Mercator stops at 80 degrees: a journey that goes beyond it, new to the clock, moves the map to Equal Earth with a note.
+   The change is for this visit only (the user's own choice stays remembered) and a journey is announced once, so going back to
+   Mercator is not fought */
+function polarCheck() {
+  if (!isFlat() || flatKind !== 'merc') return;
+  var fresh = active.filter(function (j) { return polarJ(j) && !polarSeen[j.id]; });
+  if (!fresh.length) return;
+  fresh.forEach(function (j) { polarSeen[j.id] = 1; });
+  flatKind = 'eq';
+  showPolarNote('Switched to Equal Earth: ' + polarNames(fresh) + (fresh.length > 1 ? ' go' : ' goes') + ' beyond 80\u00b0 latitude, where Mercator stops.');
+  syncViewUI(); updateHash(); scheduleDraw();
+}
+/* the user chose Mercator with such a journey already on the clock: say so, and leave it */
+function polarAck() {
+  var list = active.filter(function (j) { return polarJ(j); });
+  list.forEach(function (j) { polarSeen[j.id] = 1; });
+  showPolarNote(list.length ? 'Mercator stops at 80\u00b0 latitude, so the part of ' + polarNames(list) + ' beyond it is cut off.' : '');
+}
+function setViewMode(mode, kind, how) {
+  if (KINDS.indexOf(kind) >= 0) { flatKind = kind; prefKind = kind; }
+  var was = viewMode;
+  if (mode !== was) {
+    savedView[was] = { rot: rotation.slice(), zoom: zoom };
+    viewMode = mode; fly = null; hover = null;
+    document.body.classList.toggle('flat', mode === 'flat');
+    resize();
+    var sv = savedView[mode];
+    if (sv) { rotation = sv.rot.slice(); zoom = sv.zoom; }
+    else if (mode === 'flat') {
+      zoom = flatHomeZoom();
+      if (active.length) goTo(active);
+    }
+  }
+  if (!isFlat()) showPolarNote('');
+  else if (flatKind === 'merc') { if (KINDS.indexOf(kind) >= 0 && how !== 'load') polarAck(); else polarCheck(); }
+  else if (kind) showPolarNote('');
+  lsSet('nv-view', prefKind ? { mode: viewMode, proj: prefKind, pv: 5 } : { mode: viewMode, pv: 5 });
+  syncViewUI(); updateHash(); scheduleDraw();
+}
+function syncViewUI() {
+  var fl = isFlat();
+  Array.prototype.forEach.call(document.querySelectorAll('#modesw [data-mode]'), function (b) { b.classList.toggle('on', b.dataset.mode === viewMode); });
+  Array.prototype.forEach.call(document.querySelectorAll('#projsw [data-proj]'), function (b) { b.classList.toggle('on', b.dataset.proj === flatKind); });
+  document.getElementById('projsw').style.display = fl ? 'flex' : 'none';
+  document.getElementById('projnote').style.display = fl && flatKind === 'merc' ? 'block' : 'none';
+}
+document.getElementById('modesw').addEventListener('click', function (e) { var b = e.target.closest('[data-mode]'); if (b) setViewMode(b.dataset.mode); });
+document.getElementById('projsw').addEventListener('click', function (e) { var b = e.target.closest('[data-proj]'); if (b) setViewMode('flat', b.dataset.proj); });
+/* the list and the clock can be put away on any screen, and brought back from a pill; the choice is remembered for each way of looking */
+document.getElementById('listfold').addEventListener('click', function () { setFold('list', true); });
+document.getElementById('listtab').addEventListener('click', function () { setFold('list', false); });
+document.getElementById('clockfold').addEventListener('click', function () { setFold('clock', true); });
+document.getElementById('clocktab').addEventListener('click', function () { setFold('clock', false); });
+if (window.ResizeObserver) {
+  var roPend = false, ro = new ResizeObserver(function () { if (!roPend) { roPend = true; requestAnimationFrame(function () { roPend = false; relayout(true); }); } });
+  ['list', 'card', 'clock', 'projbar'].forEach(function (id) { ro.observe(document.getElementById(id)); });
+}
+
 /* ------------------------------------------------------------ links */
 function updateHash() {
   var h = activeSet ? 's=' + activeSet.id : active.length ? 'j=' + active.map(function (j) { return j.id; }).join(',') + (aligned() ? '&align=1' : '') : '';
   if (h && active.length) h += '&t=' + isoOf(now);
+  if (isFlat()) h += (h ? '&' : '') + 'm=flat&p=' + flatKind;
   try { history.replaceState(null, '', h ? '#' + h : location.pathname + location.search); } catch (e) {}
 }
 function fromHash() {
   var q = {}; location.hash.replace(/^#/, '').split('&').forEach(function (kv) { var p = kv.split('='); if (p[0]) q[p[0]] = decodeURIComponent(p[1] || ''); });
+  var lv = lsGet('nv-view');
+  var pk = KINDS.indexOf(q.p) >= 0 ? q.p : KINDS.indexOf(q.v) >= 0 ? q.v : null;
+  if (q.m === 'flat' || (q.v && KINDS.indexOf(q.v) >= 0)) setViewMode('flat', pk, 'load');
+  else if (!Object.keys(q).length && lv && lv.pv === 5 && lv.mode === 'flat') setViewMode('flat', KINDS.indexOf(lv.proj) >= 0 ? lv.proj : null, 'load');
   var t = q.t && /^-?\d{3,4}-\d\d-\d\d$/.test(q.t) ? day(q.t) : null;
   if (q.s) selectSet(q.s, t);
   else if (q.j && q.j.indexOf(',') > 0) selectList(q.j.split(',').map(function (i) { return BYID[i]; }), t, q.align === '1');
@@ -1463,12 +1886,19 @@ window.NV = {
   ready: function () { return texturesReady; },
   story: function () { return story && story.c ? story.c.title : null; },
   maps: function (id) { return id ? mapsFor(BYID[id]).map(function (m) { return m.id; }) : MAPS.map(function (m) { return m.id; }); },
-  toggleMap: toggleMap
+  toggleMap: toggleMap,
+  mode: function () { return viewMode + (isFlat() ? ':' + flatKind : ''); },
+  setMode: setViewMode,
+  fold: function (what, on) { setFold(what, on); }, foldState: function () { return { list: fold.list, clock: fold.clock, mode: foldMode() }; },
+  win: function () { applyProjection(); return isFlat() ? { x0: WL, y0: WT, x1: WR, y1: WB } : null; }, polar: function (id) { return polarJ(BYID[id]); },
+  project: function (lon, lat) { var p = projection([lon, lat]); return [p[0], p[1]]; },
+  flat: function () { return flatM && { s: flatM.s1 * zoom, ty: flatTy, zoom: zoom, zmin: flatM.zmin, kind: flatKind }; }
 };
 
 window.addEventListener('resize', resize);
 renderList();
 resize();
+syncViewUI();
 loadTextures();
 fromHash();
 tickUI();
