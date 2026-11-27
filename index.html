@@ -6,6 +6,8 @@
   Copyright 2026 Laurence F. White. All rights reserved.
   Coastlines, ice shelves, lakes, rivers and shaded relief from Natural Earth (public domain); d3 (ISC) and
   topojson-client (BSD). Journey sources are cited on each journey's card.
+  The optional "World at this date" layer draws the borders of polities from Cliopatria (Seshat Global History Databank, CC BY 4.0),
+  by way of the History Atlas, simplified for this page.
 -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
@@ -82,13 +84,17 @@ button{font:inherit;color:inherit}
 .jrow .sw.pair{width:16px;border-radius:5px}
 .jrow b{display:block;font-weight:500;font-size:13px;line-height:1.3}
 .jrow small{display:block;color:var(--ink-dim);font-size:11.5px;margin-top:1px}
+.jrow small.tagl{color:var(--ink-faint);font-style:italic}
+#card .tagchip{display:inline-block;margin:6px 0 0;padding:2px 8px;border-radius:999px;border:1px solid rgba(255,255,255,.22);font-size:11px;color:var(--ink-dim)}
+#card .astold{margin:8px 0 0;padding:8px 10px;border-radius:9px;border:1px dashed rgba(255,255,255,.28);background:rgba(255,255,255,.04);font-size:12.5px;line-height:1.45;color:var(--ink)}
+#card .astold span{display:block;margin-top:4px;color:var(--ink-dim);font-size:12px}
 .chip{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.10);border-radius:8px;padding:4px 9px;font-size:11.5px;color:var(--ink-dim);cursor:pointer}
 .chip:hover{background:rgba(255,255,255,.12);color:var(--ink)}
 .chip.on{color:var(--ink);border-color:rgba(142,208,255,.5);background:rgba(142,208,255,.12)}
 
 #card{right:16px;top:16px;width:360px;max-height:calc(100% - var(--clock-h) - 42px);overflow:auto;padding:16px 18px 14px;display:none}
 #card.show{display:block}
-#card .close{position:absolute;top:10px;right:10px;width:24px;height:24px;border-radius:7px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:var(--ink-faint);cursor:pointer;font-size:14px;line-height:1}
+#card .close{position:absolute;z-index:2;top:10px;right:10px;width:24px;height:24px;border-radius:7px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:var(--ink-faint);cursor:pointer;font-size:14px;line-height:1}
 #card .close:hover{color:var(--ink);background:rgba(255,255,255,.12)}
 .kicker{font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-faint)}
 #card h2{font-family:var(--serif);font-weight:400;font-size:22px;line-height:1.2;margin:4px 30px 4px 0}
@@ -104,6 +110,9 @@ button{font:inherit;color:inherit}
 .story .src{font-size:11px;color:var(--ink-faint)}
 .story p{margin:6px 0 0;line-height:1.5;color:var(--ink-dim)}
 .storynav{display:flex;gap:6px;margin-top:10px}
+#card .storynav.top{position:sticky;top:0;z-index:1;margin:-16px -18px 8px;padding:10px 44px 8px 18px;background:var(--panel);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+#card .storynav.top .chip{flex:1 1 0;justify-content:center;white-space:nowrap}
+#card .storynav.top .chip:disabled{opacity:.35;cursor:default}
 .claim{margin-top:12px;padding:9px 11px;border-radius:10px;border:1px dashed rgba(255,214,120,.45);background:rgba(255,214,120,.06);font-size:12.5px;line-height:1.45}
 .claim b{color:#ffd678;font-weight:500}
 #card .summary{margin:14px 0 0;line-height:1.55;color:var(--ink)}
@@ -146,9 +155,9 @@ button{font:inherit;color:inherit}
 #clear:hover{background:#2a3450;color:var(--ink)}
 #clock.has #clear{display:flex}
 #clock .left{flex:none;width:230px;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:8px}
-#play{width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.07);cursor:pointer;display:flex;align-items:center;justify-content:center}
-#play:hover{background:rgba(255,255,255,.14)}
-#play svg{width:16px;height:16px;fill:var(--ink)}
+#play,#playback{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.07);cursor:pointer;display:flex;align-items:center;justify-content:center}
+#play:hover,#playback:hover{background:rgba(255,255,255,.14)}
+#play svg,#playback svg{width:16px;height:16px;fill:var(--ink)}
 #date{font-family:var(--serif);font-size:21px;font-weight:300;white-space:nowrap}
 #date small{display:block;font-family:var(--sans);font-size:11px;color:var(--ink-faint);letter-spacing:.04em}
 .row{display:flex;align-items:center;gap:10px}
@@ -185,6 +194,8 @@ body.carded #views{right:392px}
 #tip .how{display:block;margin-top:3px;font-size:10.5px;color:var(--ink-faint)}
 #loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--ink-faint);font-size:12px;letter-spacing:.08em;text-transform:uppercase;pointer-events:none;z-index:1}
 #credit{position:absolute;right:18px;top:auto;bottom:4px;z-index:1;font-size:10px;color:#4a566c;pointer-events:none}
+#credit .atl{display:none}
+body.atlason #credit .atl{display:inline}
 
 body.noclock{--clock-h:12px}
 body.noclock #clock{display:none}
@@ -262,6 +273,7 @@ body.noclock #clocktab{display:flex}
 <div id="views">
   <button class="chip" id="music" title="Quiet generative music">Music</button>
   <button class="chip" id="sfx" title="Sea, wind and birds as the journey runs">Sound effects</button>
+  <button class="chip" id="atlas" title="Show the borders of the empires and kingdoms of the clock's year under the routes (History Atlas data; calendar journeys only)">World at this date</button>
   <button class="chip on" data-view="follow" title="Keep the travellers in the middle of the view">Follow</button>
   <button class="chip" data-view="fit">Fit journey</button>
   <button class="chip" data-view="north">North Pole</button>
@@ -271,6 +283,8 @@ body.noclock #clocktab{display:flex}
   <span><svg width="26" height="6"><line x1="1" y1="3" x2="25" y2="3" stroke="#cfd8e6" stroke-width="2"/></svg>Logged or fixed</span>
   <span><svg width="26" height="6"><line x1="1" y1="3" x2="25" y2="3" stroke="#cfd8e6" stroke-width="2" stroke-dasharray="6 4"/></svg>Reconstructed</span>
   <span><svg width="26" height="6"><line x1="1" y1="3" x2="25" y2="3" stroke="#cfd8e6" stroke-width="2" stroke-dasharray="1.5 4" stroke-linecap="round" opacity=".7"/></svg>Inferred</span>
+  <span id="atlegend" style="display:none"><svg width="22" height="9"><path d="M1 7 L8 2 L14 6 L21 1" fill="none" stroke="#ece4d0" stroke-width="1.2" opacity=".85"/></svg>Borders at this date</span>
+  <span id="lglegend" style="display:none"><svg width="26" height="8"><line x1="1" y1="4" x2="25" y2="4" stroke="#cfd8e6" stroke-width="5"/><line x1="1" y1="4" x2="25" y2="4" stroke="#0a0e18" stroke-width="2"/></svg>Legend, tradition or fiction<svg width="14" height="14" style="margin-left:10px"><circle cx="7" cy="7" r="5.5" fill="#0a0e18" stroke="#cfd8e6" stroke-dasharray="2 2"/><text x="7" y="10" font-size="9" font-weight="600" text-anchor="middle" fill="#cfd8e6">?</text></svg>No agreed place</span>
   <span class="sep">Timeline:</span>
   <span><svg width="22" height="9"><rect x="1" y="1" width="20" height="7" fill="#cfd8e6" opacity=".9"/></svg>Under way</span>
   <span><svg width="22" height="9"><defs><pattern id="lgh" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="4" stroke="rgba(255,255,255,.5)" stroke-width="1"/></pattern></defs><rect x="1" y="1" width="20" height="7" fill="#cfd8e6" opacity=".35"/><rect x="1" y="1" width="20" height="7" fill="rgba(8,12,22,.55)"/><rect x="1" y="1" width="20" height="7" fill="url(#lgh)"/></svg>Held in one place two weeks or more</span>
@@ -280,7 +294,8 @@ body.noclock #clocktab{display:flex}
   <button id="clear" aria-label="Clear the journeys" title="Clear the journeys from the timeline">&times;</button>
   <button id="clockfold" aria-label="Put the clock away" title="Put the clock away">&#9662;</button>
   <div class="left">
-    <div class="row"><button id="play" aria-label="Play"><svg viewBox="0 0 16 16"><path id="playicon" d="M4 2.5v11l9-5.5z"/></svg></button>
+    <div class="row"><button id="playback" aria-label="Play backwards" title="Play backwards"><svg viewBox="0 0 16 16"><path id="playbackicon" d="M12 2.5v11l-9-5.5z"/></svg></button>
+    <button id="play" aria-label="Play" title="Play"><svg viewBox="0 0 16 16"><path id="playicon" d="M4 2.5v11l9-5.5z"/></svg></button>
     <div id="date">–<small>&nbsp;</small></div></div>
   </div>
   <div id="scrub"><canvas id="scrubcv"></canvas></div>
@@ -297,7 +312,7 @@ body.noclock #clocktab{display:flex}
 </div>
 <div id="plates"></div>
 <div id="tip"></div>
-<div id="credit">© 2026 Laurence F. White · Natural Earth</div>
+<div id="credit">© 2026 Laurence F. White · Natural Earth<span class="atl"> · Polities: <a href="https://github.com/Seshat-Global-History-Databank/cliopatria">Cliopatria</a>, Seshat Global History Databank, CC BY 4.0, via the History Atlas, simplified</span></div>
 
 <script src="lib/globe-libs.js"></script>
 <script src="lib/globe-gl.js"></script>
@@ -327,6 +342,15 @@ function prep(j) {
   j.xyz.forEach(function (u) { far = Math.max(far, Math.acos(Math.max(-1, Math.min(1, u[0] * c[0] + u[1] * c[1] + u[2] * c[2])))); });
   j.centre = [Math.atan2(c[1], c[0]) / DEG, Math.asin(c[2]) / DEG]; j.reach = far;
   j.rgb = d3.rgb(j.colour);
+  j.legend = j.group === 'legend'; j.counted = j.clock === 'counted';
+  /* the route in runs, a gap point starting a new one; llg is the same with a null where the line breaks */
+  j.runs = []; j.llg = []; var run = [];
+  j.pts.forEach(function (p, k) {
+    if (p[6] && run.length) { j.runs.push(run); run = []; j.llg.push(null); }
+    run.push(j.ll[k]); j.llg.push(j.ll[k]);
+  });
+  if (run.length) j.runs.push(run);
+  j.lab = j.scheme && window.NAV_JOURNEYS.journeys.filter(function (o) { return o.variant_of === j.variant_of; }).length > 1 ? j.scheme.split(/[,:]| \(/)[0] : shortName(j);
 }
 function day(s) { var a = s.replace(/^-/, '').split('-').map(Number); if (s.charAt(0) === '-') a[0] = -a[0]; var d = new Date(Date.UTC(2000, a[1] - 1, a[2])); d.setUTCFullYear(a[0]); return Math.round(d.getTime() / DAY); }
 var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
@@ -340,6 +364,16 @@ function yr(y) { return y > 0 ? String(y) : (1 - y) + ' BC'; }
 function yearOf(s) { return dateOf(day(s)).getUTCFullYear(); }
 function isoOf(t) { var d = dateOf(t), y = d.getUTCFullYear(), p = function (n) { return (n < 10 ? '0' : '') + n; }; return (y < 0 ? '-' : '') + ('000' + Math.abs(y)).slice(-4) + '-' + p(d.getUTCMonth() + 1) + '-' + p(d.getUTCDate()); }
 function fmtIso(s) { return fmt(day(s)); }
+/* a counted journey (the story counts days, not dates) shows "Day 12", and "Year 3, day 40" past a year */
+function cnt(j, t) {
+  var n = Math.max(1, Math.floor(t) - Math.floor(j.t0) + 1);
+  return n <= 365 ? 'Day ' + n : 'Year ' + (Math.floor((n - 1) / 365) + 1) + ', day ' + ((n - 1) % 365 + 1);
+}
+function dt(j, t, short) { return j.counted ? cnt(j, t) : fmt(t, short); }
+function dlab(j, iso) { return dt(j, day(iso)); }
+function noDate(t) { var d = dateOf(t); return d.getUTCDate() + ' ' + MONTHS[d.getUTCMonth()]; }
+function useDays() { return aligned() || (active.length === 1 && active[0].counted); }
+var TAGS = { myth: 'Myth and epic', tradition: 'Sacred tradition', novel: 'Novel' };
 function unitv(ll) { var l = ll[0] * DEG, p = ll[1] * DEG, cp = Math.cos(p); return [cp * Math.cos(l), cp * Math.sin(l), Math.sin(p)]; }
 function clamp(x, a, b) { return x < a ? a : x > b ? b : x; }
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -353,10 +387,15 @@ function stateAt(j, t) {
   var lo = 0, hi = n - 1;
   while (hi - lo > 1) { var mid = (lo + hi) >> 1; if (P[mid][2] <= t) lo = mid; else hi = mid; }
   var a = P[lo], b = P[hi], f = b[2] > a[2] ? (t - a[2]) / (b[2] - a[2]) : 1;
+  if (b[6]) {
+    var gh = null;
+    for (var q = 0; q < j.held.length; q++) if (t >= j.held[q].a && t < j.held[q].b) { gh = j.held[q]; break; }
+    return { i: lo, f: 0, ll: j.ll[lo], held: gh, gap: !gh, until: b[2], km: a[4], place: a[5], g: a[3] };
+  }
   var ll = f <= 0 ? j.ll[lo] : f >= 1 ? j.ll[hi] : d3.geoInterpolate(j.ll[lo], j.ll[hi])(f);
   var held = null;
   for (var k = 0; k < j.held.length; k++) if (t >= j.held[k].a && t < j.held[k].b) { held = j.held[k]; break; }
-  return { i: lo, f: f, ll: ll, held: held, km: Math.round(a[4] + (b[4] - a[4]) * f), place: f < 0.5 ? a[5] : b[5] };
+  return { i: lo, f: f, ll: ll, held: held, km: Math.round(a[4] + (b[4] - a[4]) * f), place: f < 0.5 ? a[5] : b[5], g: f < 0.5 ? a[3] : b[3] };
 }
 
 /* ------------------------------------------------------------ view */
@@ -672,6 +711,7 @@ function setActive(list, keepTime) {
   active = list;
   if (list.indexOf(focus) < 0) focus = list[0] || null;
   if (list.length < 2) align = false;
+  else if (list.some(function (j) { return j.counted; })) align = true;
   setOffsets();
   if (list.length) {
     T0 = Math.min.apply(null, list.map(function (j) { return j.ta - off(j); }));
@@ -732,7 +772,7 @@ function selectSet(sid, t) {
   tickUI();
 }
 function setAlign(on) {
-  if (align === on) return;
+  if (align === on || (!on && active.some(function (j) { return j.counted; }))) return;
   var lead = focus || active[0], local = lead ? jt(lead) : now;
   align = on; setActive(active, true);
   if (lead) now = clamp(local - off(lead), T0, T1);
@@ -897,18 +937,30 @@ function draw() {
   if (flat) { outline(ctx); ctx.lineWidth = 1; ctx.strokeStyle = PAL.rim; ctx.stroke(); }
   else { ctx.beginPath(); ctx.arc(cx, cy, r, 0, 2 * Math.PI); ctx.lineWidth = 1; ctx.strokeStyle = PAL.rim; ctx.stroke(); }
 
-  drawMaps();
+  placePlates();
+  var mapped = prepMaps();
+  drawBackdrop(mapped);
+  if (atlasShown !== atlasLast) { atlasLast = atlasShown; syncAtlasUI(); }
+  showMaps(mapped);
   drawJourneys();
   if (flat) {
     ctx.restore();
     /* a faint frame shows where the map ends only when it has been zoomed in past the whole */
     if (zoom > 1.02) { ctx.strokeStyle = 'rgba(255,255,255,.09)'; ctx.lineWidth = 1; ctx.strokeRect(WL + 0.5, WT + 0.5, WR - WL - 1, WB - WT - 1); }
   }
-  placePlates();
   lastDrawMs = performance.now() - t0;
 }
 
-var DASH = [[], [6, 4], [1.2, 4]];
+var DASH = [[], [6, 4], [1.2, 4], [], [3, 5]];
+/* the line of legend, tradition and fiction: a hollow tube, a coloured line with a dark core, which no real journey uses */
+function hollow(coords, lw, alpha, col, dash) {
+  ctx.setLineDash(dash); ctx.lineCap = 'butt';
+  ctx.globalAlpha = alpha; ctx.lineWidth = lw * 2.1; ctx.strokeStyle = col;
+  ctx.beginPath(); path({ type: 'MultiLineString', coordinates: coords }); ctx.stroke();
+  ctx.lineWidth = lw * 0.8; ctx.strokeStyle = 'rgba(8,12,22,.92)';
+  ctx.beginPath(); path({ type: 'MultiLineString', coordinates: coords }); ctx.stroke();
+  ctx.setLineDash([]); ctx.globalAlpha = 1;
+}
 function strokeGraded(j, upto, lw, alpha) {
   /* the route as runs of one grade each: the grade belongs to the segment arriving at a point */
   var P = j.pts, n = P.length, last = upto.i;
@@ -916,6 +968,7 @@ function strokeGraded(j, upto, lw, alpha) {
   var g = -1, run = null;
   function flush() {
     if (!run || run.length < 2) return;
+    if (j.legend) { hollow([run], lw, alpha * (g === 4 ? 0.5 : g === 2 ? 0.75 : 1), j.colour, DASH[g]); return; }
     ctx.setLineDash(DASH[g]); ctx.lineCap = g === 2 ? 'round' : 'butt';
     ctx.globalAlpha = alpha * (g === 2 ? 0.75 : 1);
     ctx.beginPath(); path({ type: 'LineString', coordinates: run }); ctx.stroke();
@@ -923,6 +976,7 @@ function strokeGraded(j, upto, lw, alpha) {
   ctx.lineWidth = lw; ctx.strokeStyle = j.colour; ctx.lineJoin = 'round';
   for (var k = 1; k <= Math.min(last + 1, n - 1); k++) {
     var gk = P[k][3], end = k <= last ? j.ll[k] : upto.ll;
+    if (P[k][6]) { flush(); g = -1; run = null; continue; }
     if (gk !== g) { flush(); g = gk; run = [j.ll[k - 1]]; }
     run.push(end);
   }
@@ -930,6 +984,120 @@ function strokeGraded(j, upto, lw, alpha) {
   ctx.setLineDash([]); ctx.globalAlpha = 1; ctx.lineCap = 'butt';
 }
 /* ------------------------------------------------------------ period maps */
+/* ------------------------------------------------------------ atlas backdrop */
+/* The borders of the polities of the clock's year from the History Atlas (Cliopatria), in one neutral tone, drawn off
+   screen and laid under the routes: a border between two polities once (shared arcs), an edge with nothing beside it
+   (coast, or ground the atlas leaves empty) fainter. Wherever a draped period map is shown its footprint is cut out of the backdrop first,
+   so the old map is never tinted; floating plates do not mask it. On the 2D canvas in both renderers: the engine's
+   fills sit under it and cannot be masked by a map drawn above them. */
+var atlasOn = false, ATL = null, atlasAsked = {}, atlasSets = {}, atlasCv = null, atlasTmp = null, atlasKey = '', atlasShown = false, atlasLast = false, atlasLive = [], atlasCi = -1;
+var ATLAS_A = 0.85, ATLAS_INK = '236,228,208', atlasMesh = null;
+function atlasWanted() { return atlasOn && active.length > 0 && active.some(function (j) { return !j.counted && !j.legend; }); }
+function atlasChunkFor(y) {
+  if (!ATL) return -1;
+  for (var i = 0; i < ATL.chunks.length; i++) if (y >= ATL.chunks[i][0] && y <= ATL.chunks[i][1]) return ATL.chunks[i][2];
+  return -1;
+}
+function atlasScript(src, key, fail) {
+  if (atlasAsked[key]) return; atlasAsked[key] = 1;
+  var sc = document.createElement('script'); sc.src = src;
+  sc.onerror = function () { delete atlasAsked[key]; sc.remove(); if (fail) fail(); };
+  sc.onload = function () { sc.remove(); scheduleDraw(); };
+  document.head.appendChild(sc);
+}
+window.NAV_ATLAS_CHUNK = function (ci, topo) {
+  var feats = topojson.feature(topo, topo.objects.u).features;
+  var geoms = topo.objects.u.geometries;
+  var set = feats.map(function (f, i) { var p = f.properties; f.geometry_ = geoms[i]; return { g: f, e: ATL.ents[p.e], f: p.f, t: p.t, a: p.a, k: p.k || null, bb: null }; });
+  set.sort(function (a, b) { return b.a - a.a; });
+  set.topo = topo;
+  atlasSets[ci] = set;
+};
+function atlasLiveNow() {
+  if (!atlasWanted()) return null;
+  var y = dateOf(now).getUTCFullYear();
+  if (!ATL && window.NAV_ATLAS) ATL = window.NAV_ATLAS;
+  if (!ATL) { atlasScript('data/atlas/index.js', 'index'); return null; }
+  var ci = atlasChunkFor(y); if (ci < 0) return null;
+  var set = atlasSets[ci];
+  if (!set) { atlasScript('data/atlas/c' + (ci < 10 ? '0' : '') + ci + '.js', 'c' + ci); return null; }
+  var key = ci + '|' + y;
+  if (key !== atlasKey.live) { atlasKey = { live: key, view: '' }; atlasLive = set.filter(function (p) { return p.f <= y && p.t >= y; }); atlasCi = ci;
+    var gc = { type: 'GeometryCollection', geometries: atlasLive.map(function (p) { return p.g.geometry_; }) };
+    atlasMesh = { b: topojson.mesh(set.topo, gc, function (a, c) { return a !== c; }), c: topojson.mesh(set.topo, gc, function (a, c) { return a === c; }) };
+  }
+  return atlasLive;
+}
+function drawBackdrop(mapped) {
+  atlasShown = false;
+  var L = atlasLiveNow();
+  if (!L || !L.length) return;
+  atlasShown = true;
+  var flat = isFlat();
+  var vk = [W, H, DPR, rotation[0], rotation[1], zoom, viewMode, flatKind, CX, CY, flatTy, AVW, AVH, interacting].join();
+  if (vk !== atlasKey.view) {
+    atlasKey.view = vk;
+    if (!atlasCv) atlasCv = document.createElement('canvas');
+    atlasCv.width = cv.width; atlasCv.height = cv.height;
+    var b = atlasCv.getContext('2d');
+    b.setTransform(DPR, 0, 0, DPR, 0, 0);
+    path.context(b);
+    b.lineJoin = 'round'; b.lineCap = 'round';
+    b.beginPath(); path(atlasMesh.c);
+    b.lineWidth = 0.8; b.strokeStyle = 'rgba(' + ATLAS_INK + ',.28)'; b.stroke();
+    b.beginPath(); path(atlasMesh.b);
+    b.lineWidth = 2.4; b.strokeStyle = 'rgba(8,12,20,.45)'; b.stroke();
+    b.lineWidth = 0.9; b.strokeStyle = 'rgba(' + ATLAS_INK + ',.8)'; b.stroke();
+    path.context(ctx);
+  }
+  var src = atlasCv;
+  if (mapped) {
+    if (!atlasTmp) atlasTmp = document.createElement('canvas');
+    atlasTmp.width = cv.width; atlasTmp.height = cv.height;
+    var t = atlasTmp.getContext('2d');
+    t.drawImage(atlasCv, 0, 0);
+    t.globalCompositeOperation = 'destination-out';
+    t.drawImage(mapCv, 0, 0);
+    src = atlasTmp;
+  }
+  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = ATLAS_A; ctx.drawImage(src, 0, 0); ctx.restore();
+  if (!mapped) drawBackdropNames(L, flat);
+}
+function drawBackdropNames(L, flat) {
+  var ppd = flat ? flatM.s1 * zoom * rawFlat(DEG, 0)[0] : R0 * zoom * DEG;
+  ctx.save(); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = 'italic 11px system-ui,sans-serif';
+  var placed = [];
+  for (var i = 0; i < L.length; i++) {
+    var p = L[i]; if (!p.k || Math.sqrt(p.a) / 111 * ppd < 110 || !visible(p.k)) continue;
+    var q = projection(p.k); if (!q || q[0] < (flat ? WL : 0) + 20 || q[0] > (flat ? WR : W) - 20 || q[1] < (flat ? WT : 0) + 20 || q[1] > (flat ? WB : H) - 20) continue;
+    var w = ctx.measureText(p.e[0]).width + 8;
+    if (placed.some(function (r) { return Math.abs(r[0] - q[0]) < (r[2] + w) / 2 && Math.abs(r[1] - q[1]) < 14; })) continue;
+    placed.push([q[0], q[1], w]);
+    ctx.fillStyle = 'rgba(0,0,0,.5)'; ctx.fillText(p.e[0], q[0] + 0.7, q[1] + 0.9);
+    ctx.fillStyle = 'rgb(' + ATLAS_INK + ')'; ctx.globalAlpha = 0.62; ctx.fillText(p.e[0], q[0], q[1]); ctx.globalAlpha = 1;
+  }
+  ctx.restore();
+}
+function backdropAt(x, y) {
+  if (!atlasShown || !atlasLive.length) return null;
+  var ll = projection.invert ? projection.invert([x, y]) : null;
+  if (!ll || !isFinite(ll[0]) || !isFinite(ll[1])) return null;
+  for (var i = atlasLive.length - 1; i >= 0; i--) {
+    var p = atlasLive[i];
+    if (!p.bb) p.bb = d3.geoBounds(p.g);
+    var w = p.bb[0][0], e = p.bb[1][0], inLon = w <= e ? ll[0] >= w && ll[0] <= e : ll[0] >= w || ll[0] <= e;
+    if (!inLon || ll[1] < p.bb[0][1] || ll[1] > p.bb[1][1]) continue;
+    if (d3.geoContains(p.g, ll)) return p;
+  }
+  return null;
+}
+function syncAtlasUI() {
+  var b = document.getElementById('atlas'); b.classList.toggle('on', atlasOn);
+  document.body.classList.toggle('atlason', atlasOn && atlasShown);
+  var lg = document.getElementById('atlegend'); if (lg) lg.style.display = atlasOn && atlasShown ? '' : 'none';
+}
+document.getElementById('atlas').addEventListener('click', function () { atlasOn = !atlasOn; atlasKey = ''; syncAtlasUI(); scheduleDraw(); });
+
 var MAPS = window.NAV_MAPS || [], mapsOn = {}, mapAlpha = 0.8, mapImg = {};
 function mapImage(m) {
   if (!mapImg[m.id]) { var im = new Image(); im.onload = function () { scheduleDraw(); }; im.src = m.file; mapImg[m.id] = im; }
@@ -938,9 +1106,9 @@ function mapImage(m) {
 function mapsFor(j) { return MAPS.filter(function (m) { return m.journeys && m.journeys.indexOf(j.id) >= 0; }); }
 /* a warped map is laid on the globe as a mesh of small triangles, each an affine piece of the image */
 var mapCv = document.createElement('canvas'), tc = null;
-function drawMaps() {
+function prepMaps() {
   var any = MAPS.some(function (m) { return mapsOn[m.id] && m.mode === 'warp'; });
-  if (!any) return;
+  if (!any) return false;
   /* drawn opaque off screen and faded once, so the overlapping edges of the pieces do not show */
   if (mapCv.width !== cv.width || mapCv.height !== cv.height) { mapCv.width = cv.width; mapCv.height = cv.height; }
   tc = mapCv.getContext('2d');
@@ -951,6 +1119,11 @@ function drawMaps() {
     var im = mapImage(m); if (!im.complete || !im.naturalWidth) return;
     if (flat) meshFlat(m, im); else meshGlobe(m, im);
   });
+  return true;
+}
+function showMaps(any) {
+  if (!any) return;
+  var flat = isFlat();
   ctx.save();
   ctx.globalAlpha = mapAlpha;
   if (flat) {
@@ -1091,28 +1264,29 @@ function drawJourneysOnce() {
   ctx.lineJoin = 'round';
   /* everything not on the clock, faintly */
   JOURNEYS.forEach(function (j) {
-    if (ids[j.id]) return;
+    if (ids[j.id] || j.legend) return;
     var hot = hover && hover.j === j;
     ctx.globalAlpha = active.length ? (hot ? 0.55 : 0.16) : (hot ? 1 : 0.62);
     ctx.lineWidth = hot ? 2.2 : active.length ? 1 : 1.4; ctx.strokeStyle = j.colour;
-    ctx.beginPath(); path({ type: 'LineString', coordinates: j.ll }); ctx.stroke();
+    ctx.beginPath(); path({ type: 'MultiLineString', coordinates: j.runs }); ctx.stroke();
   });
   ctx.globalAlpha = 1;
   if (!active.length) {
     /* starting points, to say where each began */
-    JOURNEYS.forEach(function (j) { if (j.ll.length) dot(j.ll[0], 2.6, j.colour, 0.9); });
+    JOURNEYS.forEach(function (j) { if (j.ll.length && !j.legend) dot(j.ll[0], 2.6, j.colour, 0.9); });
     return;
   }
   active.forEach(function (j) {
     /* the whole route, lightly, from the first day: plainer than the travelled part, clearer than the others */
     ctx.globalAlpha = 0.42; ctx.lineWidth = 1.5; ctx.strokeStyle = j.colour;
-    ctx.beginPath(); path({ type: 'LineString', coordinates: j.ll }); ctx.stroke();
+    if (j.legend) hollow(j.runs, 1.5, 0.42, j.colour, []);
+    else { ctx.beginPath(); path({ type: 'MultiLineString', coordinates: j.runs }); ctx.stroke(); }
     ctx.globalAlpha = 1;
     var st = stateAt(j, jt(j));
     if (!st) return;
     /* a soft underlay, then the travelled route by grade */
     if (st.i >= 0) {
-      ctx.save(); ctx.shadowColor = j.colour; ctx.shadowBlur = 8;
+      ctx.save(); ctx.shadowColor = j.colour; ctx.shadowBlur = j.legend ? 0 : 8;
       strokeGraded(j, st, 2.4, 0.95);
       ctx.restore();
     }
@@ -1137,6 +1311,14 @@ function drawJourneysOnce() {
       ctx.fillStyle = '#ffd678'; ctx.font = '600 10px ' + FONT; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('?', p[0], p[1] + 0.5);
       pins.push({ x: p[0], y: p[1], j: j, claim: c });
     });
+    /* imagined places reached so far: a place with no agreed location, marked with a question mark */
+    j.pts.forEach(function (q, k) {
+      if (q[3] !== 4 || q[2] > jt(j) + 0.01 || !visible(j.ll[k])) return;
+      var p = projection(j.ll[k]);
+      ctx.beginPath(); ctx.arc(p[0], p[1], 6, 0, 2 * Math.PI); ctx.fillStyle = 'rgba(10,14,24,.85)'; ctx.fill();
+      ctx.setLineDash([2, 2]); ctx.strokeStyle = j.colour; ctx.lineWidth = 1.3; ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle = j.colour; ctx.font = '600 9px ' + FONT; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('?', p[0], p[1] + 0.5);
+    });
     /* the travellers */
     if (!visible(st.ll)) return;
     var hp = projection(st.ll);
@@ -1157,7 +1339,7 @@ function drawJourneysOnce() {
 function drawLabels() {
   heads.forEach(function (h, k) {
     var j = h.j, st = h.st;
-    var name = shortName(j), sub = st.before ? 'sets out ' + fmt(j.t0, true) : st.after ? 'journey ended' : st.held ? 'held · ' + (st.held.place || '') : (st.place || '');
+    var name = j.lab, sub = st.before ? (j.counted ? 'sets out' : 'sets out ' + fmt(j.t0, true)) : st.after ? 'journey ended' : st.held ? 'held · ' + (st.held.place || '') : st.gap ? 'no record' : (st.place || '') + (st.g === 4 ? ' ?' : '');
     ctx.font = '600 12px ' + FONT; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
     var sib = heads, dy = sib.length > 1 && sib.indexOf(h) === 1 && Math.abs(sib[0].y - h.y) < 30 && Math.abs(sib[0].x - h.x) < 160 ? 30 : 0;
     var x = h.x + 12, y = h.y - 6 + dy;
@@ -1190,10 +1372,11 @@ function denseOf(j) {
   if (j.dense) return j.dense;
   var out = [];
   for (var k = 0; k < j.ll.length; k++) {
-    if (k) {
+    if (k && !(j.pts[k][6])) {
       var a = j.ll[k - 1], b = j.ll[k], n = Math.min(80, Math.floor(d3.geoDistance(a, b) / DEG / 2));
       if (n > 0) { var it = d3.geoInterpolate(a, b); for (var q = 1; q <= n; q++) out.push(it(q / (n + 1))); }
     }
+    else if (k) out.push(null);
     out.push(j.ll[k]);
   }
   return (j.dense = out);
@@ -1201,11 +1384,12 @@ function denseOf(j) {
 function nearestRoute(mx, my) {
   var best = null, bd = 10 * 10, flat = isFlat();
   var seam = flat ? flatM.wW * flatM.s1 * zoom * 0.5 : 0;
-  var list = active.length ? JOURNEYS.filter(function (j) { return active.indexOf(j) < 0; }) : JOURNEYS;
+  var list = JOURNEYS.filter(function (j) { return !j.legend && active.indexOf(j) < 0; });
   list.forEach(function (j) {
-    var prev = null, pts = flat ? denseOf(j) : j.ll;
+    var prev = null, pts = flat ? denseOf(j) : j.llg;
     for (var k = 0; k < pts.length; k++) {
       var ll = pts[k], p;
+      if (!ll) { prev = null; continue; }
       if (flat) { p = projection(ll); if (!(p[0] > -30 && p[0] < W + 30 && p[1] > -30 && p[1] < H + 30)) { prev = null; continue; } if (prev && Math.abs(p[0] - prev[0]) > seam) prev = null; }
       else { if (!visible(ll)) { prev = null; continue; } p = projection(ll); }
       if (prev) {
@@ -1233,6 +1417,7 @@ function showTip(html, x, y) {
 }
 function hideTip() { tip.style.display = 'none'; }
 function years(j) {
+  if (j.counted) { var n = Math.round(j.t1 - j.t0 + 1); return n <= 730 ? n + ' days' : 'about ' + Math.round(n / 365) + ' years'; }
   var a = yearOf(j.start), b = yearOf(j.end);
   if (a === b) return yr(a);
   return a <= 0 && b <= 0 ? (1 - a) + '–' + (1 - b) + ' BC' : yr(a) + '–' + yr(b);
@@ -1276,13 +1461,18 @@ cv.addEventListener('pointermove', function (e) {
   var p = pinAt(e.clientX, e.clientY);
   if (p) {
     hover = null; cv.classList.add('over');
-    if (p.c) showTip('<b>' + esc(p.c.title) + '</b><br><small>' + esc(fmtIso(p.c.d)) + ' · ' + esc(p.j.title) + '</small>', e.clientX, e.clientY);
+    if (p.c) showTip('<b>' + esc(p.c.title) + '</b><br><small>' + esc(dlab(p.j, p.c.d)) + ' · ' + esc(p.j.title) + '</small>', e.clientX, e.clientY);
     else if (p.claim) showTip('<b>Disputed claim</b><br><small>' + esc(p.claim.claim) + '</small>', e.clientX, e.clientY);
-    else showTip('<b>' + esc(p.head.j.title) + '</b><br><small>' + esc(fmt(jt(p.head.j))) + (p.head.st.km != null ? ' · ' + p.head.st.km.toLocaleString('en-AU') + ' km so far' : '') + '</small>', e.clientX, e.clientY);
+    else showTip('<b>' + esc(p.head.j.title) + '</b><br><small>' + esc(dt(p.head.j, jt(p.head.j))) + (p.head.st.km != null ? ' · ' + p.head.st.km.toLocaleString('en-AU') + ' km so far' : '') + '</small>', e.clientX, e.clientY);
     return;
   }
   var j = nearestRoute(e.clientX, e.clientY);
-  if (!j) { clearTimeout(dwell.timer); dwell.j = null; if (hover) { hover = null; scheduleDraw(); } cv.classList.remove('over'); hideTip(); return; }
+  if (!j) {
+    clearTimeout(dwell.timer); dwell.j = null; if (hover) { hover = null; scheduleDraw(); } cv.classList.remove('over'); hideTip();
+    var bp = backdropAt(e.clientX, e.clientY);
+    if (bp) showTip('<b>' + esc(bp.e[0]) + '</b><br><small>As the History Atlas draws it for ' + yr(dateOf(now).getUTCFullYear()) + '</small>', e.clientX, e.clientY);
+    return;
+  }
   if (hover && hover.j === j) { routeTip(j, e.clientX, e.clientY); return; }
   if (!active.length) { hover = { j: j }; scheduleDraw(); routeTip(j, e.clientX, e.clientY); return; }
   /* a route passed over on the way somewhere else stays quiet */
@@ -1367,7 +1557,7 @@ function drawScrub() {
   sctx.font = '10.5px ' + FONT; sctx.textBaseline = 'top'; sctx.fillStyle = 'rgba(154,168,192,.75)'; sctx.strokeStyle = 'rgba(255,255,255,.12)';
   var ticks = [], minor = [], ty, y0 = a.getUTCFullYear(), y1 = b.getUTCFullYear();
   var pxDay = (SW - 16) / span, STEPS = [1, 2, 3, 6, 12, 24, 60, 120, 240], si = 0;
-  if (aligned()) {
+  if (useDays()) {
     var base = T0s(), DS = [1, 7, 10, 20, 50, 100, 200, 365, 730, 1826, 3652], di = 0;
     while (di < DS.length - 1 && DS[di] * pxDay < 58) di++;
     var ds = DS[di];
@@ -1440,8 +1630,8 @@ scrubCv.addEventListener('pointermove', function (e) {
   if (!active.length) return;
   var r = scrubCv.getBoundingClientRect(), x = e.clientX - r.left, best = null;
   active.forEach(function (j, i) { j.calls.forEach(function (c) { if (Math.abs(tx(c.t - off(j)) - x) < 5) best = { j: j, c: c }; }); });
-  if (best) showTip('<b>' + esc(best.c.title) + '</b><br><small>' + (active.length > 1 ? esc(shortName(best.j)) + ' · ' : '') + esc(fmtIso(best.c.d)) + '</small>', e.clientX, e.clientY - 60);
-  else showTip('<small>' + esc(aligned() ? 'Day ' + Math.floor(xt(x) - T0s() + 1) : fmt(xt(x))) + '</small>', e.clientX, e.clientY - 44);
+  if (best) showTip('<b>' + esc(best.c.title) + '</b><br><small>' + (active.length > 1 ? esc(best.j.lab) + ' · ' : '') + esc(dlab(best.j, best.c.d)) + '</small>', e.clientX, e.clientY - 60);
+  else showTip('<small>' + esc(useDays() ? 'Day ' + Math.floor(xt(x) - T0s() + 1) : fmt(xt(x))) + '</small>', e.clientX, e.clientY - 44);
 });
 scrubCv.addEventListener('pointerleave', hideTip);
 scrubCv.addEventListener('pointerup', function (e) {
@@ -1458,17 +1648,23 @@ function scrubTo(e) {
   tickUI();
 }
 
-var playLast = 0, lastStoryCheck = 0;
-function startPlay() {
+var playLast = 0, lastStoryCheck = 0, playDir = 1;
+var PAUSE_D = 'M4 2.5h3v11H4zM9 2.5h3v11H9z';
+function playIcons() {
+  document.getElementById('playicon').setAttribute('d', playing && playDir > 0 ? PAUSE_D : 'M4 2.5v11l9-5.5z');
+  document.getElementById('playbackicon').setAttribute('d', playing && playDir < 0 ? PAUSE_D : 'M12 2.5v11l-9-5.5z');
+}
+function startPlay(dir) {
   if (!active.length) return;
-  if (now >= T1 - 0.5) now = T0;
+  playDir = dir < 0 ? -1 : 1;
+  if (playDir > 0 ? now >= T1 : now <= T0) { stopPlay(); return; }
   playing = true; playLast = performance.now(); lastStoryCheck = now;
-  document.getElementById('playicon').setAttribute('d', 'M4 2.5h3v11H4zM9 2.5h3v11H9z');
+  playIcons();
   scheduleDraw();
 }
 function stopPlay() {
   playing = false;
-  document.getElementById('playicon').setAttribute('d', 'M4 2.5v11l9-5.5z');
+  playIcons();
 }
 /* the clock runs at the chosen rate; with adaptive speed on, quickly through spans where nobody is moving:
    a winter in quarters, the months before the second party sets out */
@@ -1488,6 +1684,20 @@ function stepPlay(t) {
      slips back before the story it stopped at and stops there again */
   var dt = Math.max(0, Math.min(0.1, (t - playLast) / 1000)); playLast = Math.max(playLast, t);
   var r = rate * (!adaptive || anyMoving(now) ? 1 : Math.max(8, 240 / rate));
+  if (playDir < 0) {
+    var back = now - r * dt, bhit = null;
+    active.forEach(function (j) { var o = off(j); j.calls.forEach(function (c) { if (c.t - o < now && c.t - o >= back && (!bhit || c.t - o > bhit.t)) bhit = { j: j, c: c, t: c.t - o }; }); });
+    if (bhit) {
+      now = bhit.t;
+      openStory(bhit.j, bhit.c);
+      if (window.NVSound) NVSound.cue('story');
+      if (stopAtStories) stopPlay();
+    } else now = back;
+    if (now <= T0) { now = T0; stopPlay(); }
+    lastStoryCheck = now;
+    tickUI(true);
+    return playing;
+  }
   var next = now + r * dt;
   /* never step over a story */
   var hit = null;
@@ -1510,14 +1720,26 @@ function tickUI(fromPlay) {
   if (active.length) {
     var sub = '';
     var lead = focus || active[0], lt = jt(lead);
-    if (aligned()) d.innerHTML = 'Day ' + Math.max(1, Math.floor(now - T0s() + 1)) + '<small>Each journey from its own first day</small>';
-    else {
+    var note = active.map(function (j) { return j.date_note; }).filter(Boolean)[0] || '';
+    if (aligned()) d.innerHTML = (active.some(function (j) { return j.counted; }) ? cnt({ t0: T0s() }, now) : 'Day ' + Math.max(1, Math.floor(now - T0s() + 1))) + '<small>Each journey from its own first day</small>';
+    else if (lead.counted) {
+      if (lt < lead.t0) sub = 'Before setting out';
+      else if (lt > lead.t1) sub = 'After the journey';
+      else sub = 'of ' + lead.lab + ' · the story gives no dates';
+      d.innerHTML = esc(cnt(lead, lt)) + '<small>' + esc(sub) + '</small>';
+    } else {
       if (lt < lead.t0) sub = 'Before setting out';
       else if (lt > lead.t1) sub = 'After the journey';
       else sub = 'Day ' + Math.floor(lt - lead.t0 + 1) + ' of ' + shortName(lead);
       d.innerHTML = esc(fmt(now)) + '<small>' + esc(sub) + (dateOf(now).getUTCFullYear() < 1 ? ' · dates approximate' : dateOf(now).getUTCFullYear() < 1582 ? ' · Julian calendar' : '') + '</small>';
     }
-  } else d.innerHTML = 'All journeys<small>' + JOURNEYS.length + ' routes</small>';
+    if (note) d.innerHTML += '<small class="dn" title="' + esc(note) + '">' + esc(note) + '</small>';
+    d.title = note;
+    var lg = document.getElementById('lglegend'); if (lg) lg.style.display = active.some(function (j) { return j.legend; }) ? '' : 'none';
+  } else {
+    d.innerHTML = 'All journeys<small>' + JOURNEYS.filter(function (j) { return !j.legend; }).length + ' routes</small>'; d.title = '';
+    var lg0 = document.getElementById('lglegend'); if (lg0) lg0.style.display = 'none';
+  }
   document.getElementById('clock').classList.toggle('has', active.length > 0);
   drawScrub();
   renderStatus();
@@ -1525,16 +1747,18 @@ function tickUI(fromPlay) {
   if (!fromPlay) { updateHash(); scheduleDraw(); }
   else if (Math.random() < 0.05) updateHash();
 }
-document.getElementById('play').addEventListener('click', function () { if (playing) stopPlay(); else startPlay(); });
+document.getElementById('play').addEventListener('click', function () { if (playing && playDir > 0) stopPlay(); else startPlay(1); });
+document.getElementById('playback').addEventListener('click', function () { if (playing && playDir < 0) stopPlay(); else startPlay(-1); });
 document.getElementById('speed').addEventListener('change', function (e) { rate = +e.target.value; });
 document.getElementById('adaptive').addEventListener('click', function (e) { adaptive = !adaptive; e.currentTarget.classList.toggle('on', adaptive); });
 document.getElementById('stories').addEventListener('click', function (e) { stopAtStories = !stopAtStories; e.currentTarget.classList.toggle('on', stopAtStories); });
 document.addEventListener('keydown', function (e) {
   if (e.target.tagName === 'SELECT' || e.target.tagName === 'INPUT') return;
-  if (e.code === 'Space') { e.preventDefault(); if (playing) stopPlay(); else startPlay(); }
-  else if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+  if (e.code === 'Space') { e.preventDefault(); if (playing) stopPlay(); else startPlay((playDir > 0 ? now >= T1 : now <= T0) ? -playDir : playDir); }
+  else if ((e.key === 'ArrowRight' || e.key === 'ArrowLeft') && !e.altKey) {
     var s = e.key === 'ArrowRight' ? 1 : -1, step = e.shiftKey ? rate * 10 : rate;
-    now = clamp(now + s * step, T0, T1); tickUI();
+    e.preventDefault(); stopPlay();
+    now = e.ctrlKey || e.metaKey ? (s > 0 ? T1 : T0) : clamp(now + s * step, T0, T1); lastStoryCheck = now; tickUI();
   } else if (e.key === 'Escape') { if (cardOpen()) closeCard(); }
 });
 
@@ -1543,39 +1767,48 @@ var listOrder = 'region', query = '', showSets = false;
 var grpState = lsGet('nv-groups') || {};
 function grpOpen(id) { return grpState[id] !== false; }
 function grpSet(id, on) { grpState[id] = !!on; lsSet('nv-groups', grpState); }
+function plain(s) { return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
 function hay(j) {
-  if (!j.hay) j.hay = [j.title, j.leader, j.party, j.summary, j.calls.map(function (c) { return c.title; }).join(' '),
-    j.pts.map(function (p) { return p[5]; }).join(' ')].join(' ').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  if (!j.hay) {
+    j.hay = plain([j.title, j.leader, j.party, j.summary, j.scheme, TAGS[j.tag], j.calls.map(function (c) { return c.title; }).join(' '),
+      j.pts.map(function (p) { return p[5]; }).join(' ')].join(' '));
+    j.hayT = plain(j.title + ' ' + j.leader);
+  }
   return j.hay;
 }
 function jrow(j) {
   var on = active.indexOf(j) >= 0, many = active.length > 0 && !(active.length === 1 && on);
-  return '<button class="jrow' + (on ? ' on' : '') + '" data-id="' + j.id + '"><span class="sw" style="background:' + j.colour + ';color:' + j.colour + '"></span><span><b>' + esc(j.title) + '</b><small>' + esc(j.leader) + ' · ' + years(j) + '</small></span>' +
+  return '<button class="jrow' + (on ? ' on' : '') + '" data-id="' + j.id + '"><span class="sw" style="background:' + j.colour + ';color:' + j.colour + '"></span><span><b>' + esc(j.title) + '</b><small>' + esc(j.leader) + ' · ' + years(j) + '</small>' +
+    (j.tag ? '<small class="tagl">' + esc(TAGS[j.tag]) + (j.scheme ? ' · ' + esc(j.scheme) : '') + '</small>' : '') + '</span>' +
     '<span class="add" data-add="' + j.id + '" title="' + (on ? 'Take off the clock' : many ? 'Run alongside the journeys on the clock' : 'Run alongside another journey') + '">' + (on && active.length > 1 ? '−' : '+') + '</span></button>';
 }
 function century(y) { return y <= 0 ? Math.floor((1 - y) / 100) * 100 + 's BC' : y < 1000 ? 'Before 1000' : Math.floor(y / 100) * 100 + 's'; }
 function renderList() {
   var h = [], q = query.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
   var js = JOURNEYS.filter(function (j) { return !q || q.split(/\s+/).every(function (w) { return hay(j).indexOf(w) >= 0; }); });
+  /* matches in the title or leader come before matches only in the summary, stories or places */
+  var rank = function (j) { return q && q.split(/\s+/).every(function (w) { return j.hayT.indexOf(w) >= 0; }) ? 0 : 1; };
+  if (q) js = js.map(function (j, k) { return [rank(j), k, j]; }).sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; }).map(function (x) { return x[2]; });
   if (!q && SETS.length) {
     var setsOpen = showSets;
     h.push('<h3 class="fold" data-fold="1">' + (setsOpen ? '▾' : '▸') + ' Side by side <span>' + SETS.length + '</span></h3>');
     if (setsOpen) SETS.forEach(function (s) {
       var sj = s.ids.map(function (i) { return BYID[i]; });
       var stops = sj.map(function (x, k) { return x.colour + ' ' + (k * 100 / sj.length) + '% ' + ((k + 1) * 100 / sj.length) + '%'; }).join(',');
-      h.push('<button class="jrow' + (activeSet === s ? ' on' : '') + '" data-set="' + s.id + '"><span class="sw pair" style="background:linear-gradient(90deg,' + stops + ');color:' + sj[0].colour + '"></span><span><b>' + esc(s.title) + '</b><small>' + sj.map(shortName).join(', ') + (s.align ? ' · from the same start' : ' · ' + yr(yearOf(sj[0].start)) + '–' + yr(yearOf(sj[sj.length - 1].end))) + '</small></span></button>');
+      h.push('<button class="jrow' + (activeSet === s ? ' on' : '') + '" data-set="' + s.id + '"><span class="sw pair" style="background:linear-gradient(90deg,' + stops + ');color:' + sj[0].colour + '"></span><span><b>' + esc(s.title) + '</b><small>' + sj.map(function (x) { return x.lab; }).join(', ') + (s.align ? ' · from the same start' : ' · ' + yr(yearOf(sj[0].start)) + '–' + yr(yearOf(sj[sj.length - 1].end))) + '</small></span></button>');
     });
   }
   if (!js.length) h.push('<div class="none">No journey matches “' + esc(query) + '”.</div>');
   else if (listOrder === 'date') {
     var last = null;
-    js.slice().sort(function (a, b) { return a.t0 - b.t0; }).forEach(function (j) {
-      var c = century(yearOf(j.start));
+    js.slice().sort(function (a, b) { return (a.legend ? 1 : 0) - (b.legend ? 1 : 0) || (q ? rank(a) - rank(b) : 0) || a.t0 - b.t0; }).forEach(function (j) {
+      var c = j.legend ? 'Legend, tradition and fiction' : century(yearOf(j.start));
       if (c !== last) { h.push('<h3>' + c + '</h3>'); last = c; }
       h.push(jrow(j));
     });
-  } else GROUPS.forEach(function (g) {
-    var gj = js.filter(function (j) { return j.group === g.id; });
+  } else if (q) js.forEach(function (j) { h.push(jrow(j)); });
+  else GROUPS.map(function (g) { return [g, js.filter(function (j) { return j.group === g.id; })]; }).forEach(function (x) {
+    var g = x[0], gj = x[1];
     if (!gj.length) return;
     var open = !!q || grpOpen(g.id);
     h.push('<h3 class="grp" role="button" tabindex="0" aria-expanded="' + open + '" data-grp="' + g.id + '"><span class="chev"></span>' + esc(g.name) + ' <span class="n">(' + gj.length + ')</span></h3>');
@@ -1648,10 +1881,15 @@ function renderCard() {
   var grp = GROUPS.filter(function (g) { return g.id === j.group; })[0];
   var h = ['<button class="close" aria-label="Close">×</button>'];
   var multi = active.length > 1 && active.indexOf(j) >= 0;
+  if (!multi && story && story.j === j && story.c) {
+    var sk = j.calls.indexOf(story.c);
+    h.push('<div class="storynav top" id="storynav"><button class="chip" ' + (sk > 0 ? 'data-story="' + (sk - 1) + '"' : 'disabled') + '>‹ Previous story</button>' +
+      '<button class="chip" ' + (sk < j.calls.length - 1 ? 'data-story="' + (sk + 1) + '"' : 'disabled') + '>Next story ›</button></div>');
+  }
   if (multi) {
     h.push('<div class="kicker">' + esc(activeSet ? activeSet.title : active.length + ' journeys side by side') + '</div>');
     h.push('<div class="pairhead">' + active.map(function (x) {
-      return '<span role="button" tabindex="0" class="chip' + (x === j ? ' on' : '') + '" data-focus="' + x.id + '"><span style="color:' + x.colour + '">●</span> ' + esc(shortName(x)) + '<i data-drop="' + x.id + '" title="Take off the clock">×</i></span>';
+      return '<span role="button" tabindex="0" class="chip' + (x === j ? ' on' : '') + '" data-focus="' + x.id + '"><span style="color:' + x.colour + '">●</span> ' + esc(x.lab) + '<i data-drop="' + x.id + '" title="Take off the clock">×</i></span>';
     }).join('') + '</div>');
     h.push('<div class="seg"><button class="chip' + (align ? '' : ' on') + '" data-align="0" title="Each journey at its own dates">Real dates</button><button class="chip' + (align ? ' on' : '') + '" data-align="1" title="Start every journey on the same day, to compare their pace">Same start day</button></div>');
     h.push(feedHtml());
@@ -1660,16 +1898,16 @@ function renderCard() {
     h.push('<div class="kicker">' + esc(grp ? grp.name : '') + '</div>');
     h.push('<h2>' + esc(j.title) + '</h2>');
   }
+  if (j.tag) h.push('<div class="tagchip">' + esc(TAGS[j.tag]) + '</div>');
+  if (j.astold || j.scheme) h.push('<div class="astold">' + esc(j.astold) + (j.scheme && j.tag !== 'tradition' ? '<span>Placed after ' + esc(j.scheme) + '</span>' : '') + (j.date_note ? '<span>' + esc(j.date_note) + '</span>' : '') + '</div>');
   h.push('<div class="who">' + esc(j.leader) + (j.party ? ' · ' + esc(j.party) : '') + '</div>');
-  h.push('<div class="facts">' + esc(fmtIso(j.start)) + ' – ' + esc(fmtIso(j.end)) + ' · about ' + j.km.toLocaleString('en-AU') + ' km traced</div>');
+  h.push('<div class="facts">' + (j.counted ? 'Told over ' + esc(years(j)) : esc(fmtIso(j.start)) + ' – ' + esc(fmtIso(j.end))) + ' · about ' + j.km.toLocaleString('en-AU') + ' km traced</div>');
   h.push('<div class="status" id="status"></div>');
   if (!multi && story && story.j === j && story.c) {
     var c = story.c, src = srcOf(j, c.src), k = j.calls.indexOf(c);
-    h.push('<div class="story" style="--story:' + j.colour + '"><div class="sd">' + esc(fmtIso(c.d)) + '</div><h4>' + esc(c.title) + '</h4>' +
+    h.push('<div class="story" style="--story:' + j.colour + '"><div class="sd">' + esc(dlab(j, c.d)) + '</div><h4>' + esc(c.title) + '</h4>' +
       (c.quote ? '<blockquote>“' + esc(c.quote) + '”</blockquote><div class="src">' + esc(c.who || '') + (src ? ' · ' + srcLink(src) : '') + '</div>' : '') +
       (c.text ? '<p>' + esc(c.text) + '</p>' : '') + (!c.quote && src ? '<div class="src" style="margin-top:6px">' + srcLink(src) + '</div>' : '') + '</div>');
-    h.push('<div class="storynav">' + (k > 0 ? '<button class="chip" data-story="' + (k - 1) + '">‹ Previous story</button>' : '') +
-      (k < j.calls.length - 1 ? '<button class="chip" data-story="' + (k + 1) + '">Next story ›</button>' : '') + '</div>');
   }
   if (story && story.j === j && story.claim) {
     var cl = story.claim, s2 = srcOf(j, cl.src);
@@ -1680,7 +1918,8 @@ function renderCard() {
   if (!multi && j.calls.length && !(story && story.j === j)) h.push('<div class="storynav"><button class="chip" data-story="0">Read the stories (' + j.calls.length + ')</button></div>');
   if (j.links.length) h.push('<div class="links">' + j.links.map(function (l) { return '<a href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(l.label) + '</a>'; }).join('') + '</div>');
   h.push('<details><summary>Sources and how the route was drawn</summary><ul>' + j.sources.map(function (s) { return '<li>' + srcLink(s) + '</li>'; }).join('') + '</ul>' +
-    '<p style="line-height:1.5">A solid line is a position logged or fixed at the time; dashed, placed by later historians from the record; dotted, inferred between known places.' +
+    '<p style="line-height:1.5">' + (j.legend ? 'This journey is drawn as a hollow line, which no logged journey uses. Where the text names a real place the line is hollow; a place with no agreed location is marked with a question mark and reached by a faint, broken line. ' : '') +
+    'A solid line is a position logged or fixed at the time; dashed, placed by later historians from the record; dotted, inferred between known places.' +
     (j.start.charAt(0) === '-' ? ' Ancient dates are approximate, given on the Julian calendar run backwards.' : j.start < '1582' ? ' Dates are Julian, as the sources give them.' : '') + '</p></details>');
   cardEl.innerHTML = h.join('');
   cardEl.classList.add('show');
@@ -1696,14 +1935,14 @@ function feedHtml() {
   if (!got.length) { h.push('<h5>Stories</h5><div style="color:var(--ink-faint);font-size:12px">The stories appear here as each journey reaches them.</div></div>'); return h.join(''); }
   var top = story && story.c && got.filter(function (g) { return g.c === story.c; })[0] || got[0];
   var c = top.c, j = top.j, src = srcOf(j, c.src);
-  h.push('<div class="story" style="--story:' + j.colour + ';margin-top:0"><div class="by" style="color:' + j.colour + '">' + esc(shortName(j)) + '</div><div class="sd">' + esc(fmtIso(c.d)) + '</div><h4>' + esc(c.title) + '</h4>' +
+  h.push('<div class="story" style="--story:' + j.colour + ';margin-top:0"><div class="by" style="color:' + j.colour + '">' + esc(j.lab) + '</div><div class="sd">' + esc(dlab(j, c.d)) + '</div><h4>' + esc(c.title) + '</h4>' +
     (c.quote ? '<blockquote>“' + esc(c.quote) + '”</blockquote><div class="src">' + esc(c.who || '') + (src ? ' · ' + srcLink(src) : '') + '</div>' : '') +
     (c.text ? '<p>' + esc(c.text) + '</p>' : '') + '</div>');
   var rest = got.filter(function (g) { return g !== top; }).slice(0, 10);
   if (rest.length) {
     h.push('<h5 style="margin-top:12px">Earlier stories</h5>');
     rest.forEach(function (g) {
-      h.push('<button class="feedrow" data-feed="' + g.j.id + '|' + g.k + '"><span class="dot" style="background:' + g.j.colour + '"></span><small>' + esc(fmt(g.c.t, true)) + '</small><span>' + esc(g.c.title) + '</span></button>');
+      h.push('<button class="feedrow" data-feed="' + g.j.id + '|' + g.k + '"><span class="dot" style="background:' + g.j.colour + '"></span><small>' + esc(dt(g.j, g.c.t, true)) + '</small><span>' + esc(g.c.title) + '</span></button>');
     });
   }
   h.push('</div>');
@@ -1717,12 +1956,13 @@ function renderStatus() {
   if (!st || !active.length || active.indexOf(j) < 0) { el.style.display = 'none'; return; }
   el.style.display = '';
   var dotH = '<span class="dot" style="background:' + j.colour + '"></span>';
-  if (st.before) el.innerHTML = dotH + 'Sets out ' + esc(fmt(j.t0)) + ' <em>from ' + esc(j.pts[0][5] || '') + '</em>';
-  else if (st.after) el.innerHTML = dotH + 'Journey over, ' + esc(fmt(j.t1)) + ' <em>· ' + j.km.toLocaleString('en-AU') + ' km</em>';
+  if (st.before) el.innerHTML = dotH + (j.counted ? 'Sets out' : 'Sets out ' + esc(fmt(j.t0))) + ' <em>from ' + esc(j.pts[0][5] || '') + '</em>';
+  else if (st.after) el.innerHTML = dotH + 'Journey over' + (j.counted ? '' : ', ' + esc(fmt(j.t1))) + ' <em>· ' + j.km.toLocaleString('en-AU') + ' km</em>';
+  else if (st.gap) el.innerHTML = dotH + 'No record until ' + esc(j.counted ? cnt(j, st.until) : noDate(st.until)) + ' <em>· waiting near ' + esc(st.place || '') + ' · ' + st.km.toLocaleString('en-AU') + ' km so far</em>';
   else if (st.held) {
     var n = Math.floor(jt(j) - st.held.a) + 1, of = Math.round(st.held.b - st.held.a);
     el.innerHTML = dotH + 'Held at ' + esc(st.held.place) + ' <em>– ' + esc(st.held.why) + ' (day ' + n + ' of ' + of + ')</em>';
-  } else el.innerHTML = dotH + 'Day ' + Math.floor(jt(j) - j.t0 + 1) + (st.place ? ' · near ' + esc(st.place) : '') + ' <em>· ' + st.km.toLocaleString('en-AU') + ' km so far</em>';
+  } else el.innerHTML = dotH + (j.counted ? cnt(j, jt(j)) : 'Day ' + Math.floor(jt(j) - j.t0 + 1)) + (st.place ? ' · near ' + esc(st.place) + (st.g === 3 ? ' (traditional site)' : st.g === 4 ? ' (imagined; placed after ' + esc(j.scheme || 'the story') + ')' : '') : '') + ' <em>· ' + st.km.toLocaleString('en-AU') + ' km so far</em>';
 }
 cardEl.addEventListener('click', function (e) {
   var b = e.target.closest('button');
@@ -1879,9 +2119,12 @@ window.NV = {
   routePoint: function (id) { var j = BYID[id], ll = j.ll.filter(visible); if (!ll.length) return null; var p = projection(ll[Math.floor(ll.length / 2)]); return [p[0], p[1]]; },
   hovered: function () { return hover ? hover.j.id : null; },
   setView: function (lon, lat, z) { fly = null; rotation = [-lon, -lat]; if (z) zoom = z; scheduleDraw(); },
-  play: startPlay, stop: stopPlay, playing: function () { return playing; },
-  state: function (id) { var s = stateAt(BYID[id], jt(BYID[id])); return s && { ll: s.ll, held: !!s.held, km: s.km, i: s.i, place: s.place }; },
+  play: startPlay, stop: stopPlay, playing: function () { return playing; }, playDir: function () { return playing ? playDir : 0; },
+  state: function (id) { var s = stateAt(BYID[id], jt(BYID[id])); return s && { ll: s.ll, held: !!s.held, gap: !!s.gap, km: s.km, i: s.i, place: s.place, g: s.g }; },
   drawMs: function () { draw(); return lastDrawMs; },
+  atlas: function (on) { if (on !== undefined && on !== atlasOn) document.getElementById('atlas').click(); return atlasOn; },
+  atlasInfo: function () { draw(); return { on: atlasOn, shown: atlasShown, chunk: atlasCi, live: atlasLive.length, year: dateOf(now).getUTCFullYear(), loaded: Object.keys(atlasSets).length }; },
+  atlasAt: function (x, y) { var p = backdropAt(x, y); return p && p.e[0]; },
   renderer: function () { return GL ? 'webgl' : '2d'; },
   ready: function () { return texturesReady; },
   story: function () { return story && story.c ? story.c.title : null; },
